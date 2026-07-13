@@ -307,6 +307,11 @@
   <button class="tabbtn" data-tab="adt">ADT / DPS</button>
   <button class="tabbtn" data-tab="seo">SEO / Search Engines</button>
   <button class="tabbtn" data-tab="untapped">Untapped Tactics</button>
+  <button class="tabbtn" data-tab="community">Community Posts</button>
+  <button class="tabbtn" data-tab="extra">More Ad Builders</button>
+  <button class="tabbtn" data-tab="intel">Big-Brand Intel</button>
+  <button class="tabbtn" data-tab="cross">Cross-Industry Playbook</button>
+  <button class="tabbtn" data-tab="cmo">CMO Wisdom</button>
   <button class="tabbtn" data-tab="budget">Budget &amp; ROI</button>
   <button class="tabbtn" data-tab="rules">Compliance</button>
 </nav>
@@ -895,6 +900,651 @@
   </div>
 </div>
 
+<!-- ===================== COMMUNITY POSTS ===================== -->
+<div class="panel" id="community">
+  <div class="notice blue">
+    Organic posts for community platforms — Facebook Groups, Nextdoor, Reddit, Google Business Profile,
+    LinkedIn, Alignable, and X. All copy generated here is <b>generic and non-branded</b> (no carrier names,
+    logos, or pricing), which keeps it in the no-pre-approval lane. Always read each group's/subreddit's
+    self-promo rules before posting — many limit business posts to specific threads or days.
+  </div>
+
+  <div class="card">
+    <h2>Build a community post</h2>
+    <div class="row">
+      <div>
+        <label>Platform</label>
+        <select id="cm_platform">
+          <option value="fbgroup">Facebook Group (local/community)</option>
+          <option value="nextdoor">Nextdoor (organic post)</option>
+          <option value="reddit">Reddit (local subreddit)</option>
+          <option value="gbp">Google Business Profile update</option>
+          <option value="linkedin">LinkedIn (brand / recruiting)</option>
+          <option value="alignable">Alignable (local B2B)</option>
+          <option value="x">X / Twitter</option>
+        </select>
+      </div>
+      <div>
+        <label>Service angle</label>
+        <select id="cm_service">
+          <option value="fiber">Fiber / high-speed internet</option>
+          <option value="bundle">Internet + home security bundle</option>
+          <option value="switch">Switch &amp; save messaging</option>
+          <option value="streaming">Streaming / work-from-home speed</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>City / area</label>
+        <select id="cm_city"></select>
+      </div>
+      <div>
+        <label>Your business name</label>
+        <input type="text" id="cm_biz" value="Complete Home Today" placeholder="Business name">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Call-to-action phone / URL</label>
+        <input type="text" id="cm_cta" placeholder="(555) 555-5555 or completehomellc.com">
+      </div>
+      <div>
+        <label>Your first name (for personal-voice posts)</label>
+        <input type="text" id="cm_name" placeholder="e.g. Sam">
+      </div>
+    </div>
+    <button class="gen" onclick="genCommunity()">Generate post</button>
+    <div class="output" id="cm_out"></div>
+    <button class="copybtn" style="display:none" id="cm_copy" onclick="copyOut('cm_out','cm_copy')">Copy to clipboard</button>
+  </div>
+
+  <div class="card">
+    <h2>Where to post — quick directory</h2>
+    <ul class="compliance">
+      <li><b>Facebook Groups:</b> search "[city] community", "[city] buy sell trade", "[city] moms",
+      "New to [city]", HOA/neighborhood groups. Join as yourself, contribute first, use promo threads.</li>
+      <li><b>Nextdoor:</b> claim a free Business Page, then use Business Posts + reply helpfully to
+      "recommend an internet provider?" threads. Local Deals are a paid upgrade when ready.</li>
+      <li><b>Reddit:</b> r/InlandEmpire, r/Temecula, r/Murrieta, r/Riverside, r/SanBernardino, r/Menifee,
+      r/SouthBay, r/Gilroy — plus r/HomeSecurity for expertise answers. Value first, 9:1 ratio.</li>
+      <li><b>Google Business Profile:</b> post weekly updates — they show directly in your Maps/Search
+      listing and boost local ranking.</li>
+      <li><b>LinkedIn:</b> brand-not-offer content and 1099 rep recruiting; also comment in SoCal sales
+      groups.</li>
+      <li><b>Alignable:</b> free local-business network — great for realtor/PM/mover referral partnerships.</li>
+      <li><b>Also worth posting:</b> Patch.com community boards, local Discord servers, church/community
+      bulletin boards (see Untapped tab), and Craigslist community section (separate from the Craigslist ad tab).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== MORE AD BUILDERS ===================== -->
+<div class="panel" id="extra">
+  <div class="notice blue">
+    Generators for the offline and relationship channels — door hangers, mail, video scripts, signage,
+    partnership outreach, referrals, and win-back SMS. All output is generic/non-branded (no carrier names,
+    logos, or pricing) so it stays in the no-pre-approval lane.
+  </div>
+
+  <div class="card">
+    <h2>Build an asset</h2>
+    <div class="row">
+      <div>
+        <label>Asset type</label>
+        <select id="ex_type">
+          <option value="hanger">Door hanger (no-answer follow-up)</option>
+          <option value="postcard">Direct mail / EDDM postcard</option>
+          <option value="video">30-sec video script (Shorts / TikTok / Reels)</option>
+          <option value="sign">Yard sign / vehicle magnet copy</option>
+          <option value="realtor">Realtor / property manager outreach email</option>
+          <option value="referral">Customer referral program blurb</option>
+          <option value="winback">Win-back SMS (aged leads)</option>
+        </select>
+      </div>
+      <div>
+        <label>Service angle</label>
+        <select id="ex_service">
+          <option value="fiber">Fiber / high-speed internet</option>
+          <option value="bundle">Internet + home security bundle</option>
+          <option value="switch">Switch &amp; save messaging</option>
+          <option value="streaming">Streaming / work-from-home speed</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>City / area</label>
+        <select id="ex_city"></select>
+      </div>
+      <div>
+        <label>Your business name</label>
+        <input type="text" id="ex_biz" value="Complete Home Today" placeholder="Business name">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Call-to-action phone / URL</label>
+        <input type="text" id="ex_cta" placeholder="(555) 555-5555 or completehomellc.com">
+      </div>
+      <div>
+        <label>Your first name</label>
+        <input type="text" id="ex_name" placeholder="e.g. Sam">
+      </div>
+    </div>
+    <button class="gen" onclick="genExtra()">Generate asset</button>
+    <div class="output" id="ex_out"></div>
+    <button class="copybtn" style="display:none" id="ex_copy" onclick="copyOut('ex_out','ex_copy')">Copy to clipboard</button>
+  </div>
+
+  <div class="card">
+    <h2>Hook Lab — copywriting-framework ad variants</h2>
+    <p class="budget-note" style="margin-top:0;">
+      The classic direct-response frameworks the pros write with. Pick one and get 3 ready variants for the
+      selected angle/city above — drop them into any channel's generator output or A/B test them as FB ad
+      primary text.
+    </p>
+    <div class="row">
+      <div>
+        <label>Framework</label>
+        <select id="hl_framework">
+          <option value="pas">PAS — Problem · Agitate · Solve</option>
+          <option value="aida">AIDA — Attention · Interest · Desire · Action</option>
+          <option value="bab">BAB — Before · After · Bridge</option>
+          <option value="proof">Social Proof lead</option>
+          <option value="question">Question hook</option>
+          <option value="usthem">Us-vs-Them (local vs big corp)</option>
+          <option value="objection">Objection crusher</option>
+          <option value="urgency">Honest urgency</option>
+        </select>
+      </div>
+      <div style="display:flex; align-items:flex-end;">
+        <button class="gen" style="width:100%; margin-top:0;" onclick="genHooks()">Generate 3 variants</button>
+      </div>
+    </div>
+    <div class="output" id="hl_out"></div>
+    <button class="copybtn" style="display:none" id="hl_copy" onclick="copyOut('hl_out','hl_copy')">Copy to clipboard</button>
+  </div>
+</div>
+
+<!-- ===================== BIG-BRAND INTEL ===================== -->
+<div class="panel" id="intel">
+  <div class="notice blue">
+    How the giants spend, where the money goes, and what to copy at local scale. Dollar figures are
+    <b>estimates from public sources</b> (SEC 10-K filings, ad-tracking firms like MediaRadar/Nielsen, and
+    trade press) — treat them as directional, not exact. Study lanes, not budgets: their channel mix is the
+    playbook; your version just has fewer zeros.
+  </div>
+
+  <div class="card">
+    <h2>AT&amp;T — est. $2.5B+/yr in advertising</h2>
+    <ul class="compliance">
+      <li><b>Where it goes:</b> national TV &amp; live sports dominate, followed by paid search (they defend
+      every internet/fiber keyword), online video, direct mail in fiber build-out zones, and retail/dealer
+      co-op programs.</li>
+      <li><b>How it works:</b> massive brand air-cover on TV creates recall, then performance channels
+      (search, mail, door teams) harvest the demand. Fiber marketing is hyper-geo-targeted — ads only run
+      where fiber actually passes homes.</li>
+      <li><b>Steal at your scale:</b> the geo-targeting discipline. Never spend an ad dollar outside
+      serviceable addresses. Their "brand builds demand, field harvests it" split is exactly your
+      GBP/SEO (brand) + D2D (harvest) combo.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Spectrum / Charter — est. high hundreds of $M/yr</h2>
+    <ul class="compliance">
+      <li><b>Where it goes:</b> the direct-mail king — relentless postcards and win-back mailers, plus local
+      TV (they own their own ad platform, Spectrum Reach), paid search, and price-lock offer campaigns.</li>
+      <li><b>How it works:</b> address-level targeting: new movers, disconnects, and competitor households
+      each get different mail sequences on a repeating calendar. Simple offer-led creative — price, speed,
+      "no contract" — repeated until it converts.</li>
+      <li><b>Steal at your scale:</b> the mail cadence. Your EDDM/new-mover mail should hit the same address
+      3+ times, not once. Keep one clear offer per piece. Their win-back sequence is your aged-lead SMS.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Frontier — fiber build-out marketing</h2>
+    <ul class="compliance">
+      <li><b>Where it goes:</b> spend concentrates in new fiber zones — local digital, direct mail, door
+      teams, and community presence timed to construction milestones ("fiber is coming to your street").</li>
+      <li><b>How it works:</b> pre-registration campaigns build a waitlist before service is live, so
+      install crews arrive to pre-sold streets.</li>
+      <li><b>Steal at your scale:</b> you ARE this channel — as the authorized agent, your D2D and local
+      marketing is literally the harvest layer of this strategy. Track build-out news (your KnockRadar Fiber
+      News section) and hit newly-lit streets within days.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>ADT — lead-modeled multichannel (10-K playbook)</h2>
+    <ul class="compliance">
+      <li><b>Where it goes:</b> per their SEC filings: national TV, radio, direct mail, search engine
+      marketing, email, online video, local search, and social — allocated dynamically by a "lead modeling"
+      process that shifts budget to whatever channel is producing cheapest qualified leads that week.</li>
+      <li><b>How it works:</b> trust-first creative (150-year legacy, blue shield, professional monitoring)
+      priced against DIY rivals; partnerships (insurers, Google Nest) and a dealer network do distribution.</li>
+      <li><b>Steal at your scale:</b> the lead-modeling habit — that's exactly what your Budget &amp; ROI
+      calculator is for. Recompute CAC per channel monthly and move money to the winner. Sell trust and
+      professional install against DIY, just like they do.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Vivint — the D2D empire</h2>
+    <ul class="compliance">
+      <li><b>Where it goes:</b> built on door-to-door summer sales programs (thousands of seasonal reps),
+      layered later with big brand sponsorships (NBA arena naming rights), digital lead gen, and smart-home
+      bundle marketing. Now under NRG with cross-sell into energy.</li>
+      <li><b>How it works:</b> recruiting IS the marketing engine — rep headcount drives revenue, so they
+      market to recruits as hard as to customers. Demo-heavy pitch: show the app controlling the home.</li>
+      <li><b>Steal at your scale:</b> treat rep recruiting as a first-class marketing channel (your LinkedIn
+      + recruitment doc). Arm every rep with a phone demo. Their bundle logic is your internet + ADT combo
+      pitch.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Ring — UGC flywheel (Amazon)</h2>
+    <ul class="compliance">
+      <li><b>Where it goes:</b> aggressive SEO/PPC on "home security" and "video doorbell" keywords, TV
+      sponsorships in live sports/news, Amazon's own ad machine — but the signature move is near-free:
+      "Caught on Ring" user footage generating billions of organic social views, the Neighbors app, and
+      even a TV show (Ring Nation) built from customer clips.</li>
+      <li><b>How it works:</b> every customer's camera produces shareable content that markets the product,
+      collapsing acquisition cost. Emotional positioning (neighborhood safety) over spec sheets.</li>
+      <li><b>Steal at your scale:</b> customer stories are your UGC — before/after speed tests, install-day
+      photos, "package thief caught" moments (with permission). One good local clip in a city FB group
+      out-performs paid reach. Sell peace of mind, not megabits.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>SimpliSafe — direct-response science (est. &lt;$100M/yr)</h2>
+    <ul class="compliance">
+      <li><b>Where it goes:</b> the podcast/radio DR pioneer — hundreds of podcast host-read partnerships
+      with unique promo codes, plus TV/streaming brand campaigns ("In Here," 2024), display, Facebook, and
+      Amazon Marketing Cloud for audience targeting.</li>
+      <li><b>How it works:</b> every channel is measured to the sale via promo codes and AI attribution;
+      creative is calm and human ("fear-free security") against ADT's alarm-bell tone. Reported results
+      include ~doubled ROAS from attribution-driven reallocation.</li>
+      <li><b>Steal at your scale:</b> unique tracking per channel — different phone numbers/QR codes/promo
+      words on door hangers vs mail vs signs, so you know what actually rang. Host-read podcast energy =
+      your community-post voice: a trusted human recommending, not a corporation shouting.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Spy on their live campaigns (free tools)</h2>
+    <ul class="compliance">
+      <li><b>Meta Ad Library</b> (facebook.com/ads/library): search any brand, see every active FB/IG ad —
+      creative, copy, run dates, versions. Study which hooks they keep running (long-running = working).</li>
+      <li><b>Google Ads Transparency Center</b> (adstransparency.google.com): all active Google/YouTube ads
+      by advertiser. Search AT&amp;T, Spectrum, ADT, SimpliSafe and note their headlines and offers.</li>
+      <li><b>TikTok Creative Center:</b> top-performing ads by industry — see what security/telecom creative
+      is winning right now.</li>
+      <li><b>SEC 10-K filings</b> (sec.gov → EDGAR): search "advertising" or "marketing" in ADT's and
+      AT&amp;T's annual reports for stated spend and channel strategy, straight from the source.</li>
+      <li><b>Their own funnels:</b> request a quote from each competitor with a burner email, then screenshot
+      the email/SMS/retargeting sequence you receive for 30 days. That sequence IS their conversion playbook.</li>
+      <li><b>Mailbox &amp; mainstream media:</b> save every ISP/security mailer your household gets; note
+      offer structure, urgency devices, and how often the same address gets re-hit.</li>
+      <li><b>Paid (later):</b> MediaRadar, Winmo, SpyFu/SEMrush (competitor keywords), iSpot.tv (TV spend)
+      when budget justifies it.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>The composite playbook — big-brand mix at CHT scale</h2>
+    <p class="budget-note" style="margin-top:0;">
+      What the giants' allocation looks like translated to a local monthly budget. Percentages mirror the
+      pattern above: demand-harvest first, brand second, always with per-channel tracking.
+    </p>
+    <div style="overflow-x:auto;">
+    <table class="budget-table">
+      <thead>
+        <tr><th>Lane (their version)</th><th>Your version</th><th>$1,000/mo</th><th>$3,000/mo</th><th>Share</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Search harvest (AT&amp;T/ADT SEM)</td><td>Google Search, generic + negative keywords</td><td>$300</td><td>$900</td><td>30%</td></tr>
+        <tr><td>Direct mail machine (Spectrum)</td><td>EDDM/new-mover postcards, 3-touch cadence</td><td>$250</td><td>$750</td><td>25%</td></tr>
+        <tr><td>Social + UGC (Ring/SimpliSafe)</td><td>FB/IG lead ads + customer-story posts</td><td>$200</td><td>$600</td><td>20%</td></tr>
+        <tr><td>Local brand air-cover (TV/sports)</td><td>GBP posts, SEO, youth sports banner, signage</td><td>$150</td><td>$450</td><td>15%</td></tr>
+        <tr><td>Measurement &amp; tests (SimpliSafe DR)</td><td>Tracking numbers/QRs + one experiment/mo</td><td>$100</td><td>$300</td><td>10%</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="budget-note">
+      D2D and referrals sit outside this table on purpose — for you they're commission-based (CAC paid on
+      close), which is a structural advantage none of the giants except Vivint have. Every 30 days: pull
+      leads-per-channel, recompute CAC in the Budget tab, move 20% of budget from the worst lane to the best.
+      That monthly reallocation ritual is the single most-copied habit across all seven companies.
+    </p>
+  </div>
+</div>
+
+<!-- ===================== CROSS-INDUSTRY PLAYBOOK ===================== -->
+<div class="panel" id="cross">
+  <div class="notice blue">
+    Zoom out: how your service industry (telecom / security / home services) markets as a whole, compared
+    against the best-in-class advertisers from <b>other</b> industries — Coca-Cola, GEICO, BlackRock, and
+    peers. Figures are estimates from public reporting and ad-tracking firms; the lessons are the point.
+  </div>
+
+  <div class="card">
+    <h2>The three marketing archetypes (every company is a mix)</h2>
+    <ul class="compliance">
+      <li><b>1. BRAND EMOTION (Coca-Cola):</b> buy a feeling, not a product. Wins when products are
+      interchangeable and purchase is frequent/impulsive. Measured in years, not weeks.</li>
+      <li><b>2. DIRECT RESPONSE HYBRID (GEICO, SimpliSafe):</b> one simple measurable promise, repeated
+      forever, with every dollar tracked to a quote or sale. Wins in considered purchases where the customer
+      shops on value.</li>
+      <li><b>3. AUTHORITY / TRUST (BlackRock, ADT):</b> be the expert people defer to. Education over
+      promotion; content, credentials, and reputation do the selling. Wins in high-stakes, low-frequency,
+      trust-gated purchases.</li>
+      <li><b>Your industry's center of gravity:</b> telecom/security/home services live in lanes 2 + 3 —
+      offer-led direct response wrapped in trust signals. Pure lane-1 emotion rarely moves service
+      subscriptions... but a drop of it is what separates the winners (Ring's "neighborhood safety" is
+      lane 1 grafted onto lane 2).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>How the service industry markets as a whole</h2>
+    <ul class="compliance">
+      <li><b>Offer-led, not story-led:</b> price, speed, "no contract," free months. Creative is a delivery
+      vehicle for the offer. (Spectrum, AT&amp;T, EarthLink all run this way.)</li>
+      <li><b>Churn wars:</b> a huge share of spend targets competitors' customers (win-back mail, switch
+      bonuses) because the market is saturated — growth = stealing share.</li>
+      <li><b>High CAC tolerance, LTV math:</b> security firms happily pay $300–600 to acquire because a
+      monitored account pays for years. The industry runs on payback-period math, not cheap clicks.</li>
+      <li><b>Distribution-led:</b> dealers, agents, and door teams (you!) are treated as marketing channels —
+      Vivint, ADT, and the carriers all built empires on commissioned field distribution.</li>
+      <li><b>Lead modeling:</b> the sophisticated players (ADT's 10-K says it outright) reallocate budget
+      weekly to whichever channel produces the cheapest qualified lead. Measurement IS the strategy.</li>
+      <li><b>The industry's weakness:</b> because everyone is offer-led, everyone sounds identical. The
+      openings the giants leave: local trust, a human face, and being genuinely helpful — exactly the lanes
+      a local agency can own for free.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Coca-Cola — est. $4–5B/yr — the consistency machine</h2>
+    <ul class="compliance">
+      <li><b>The numbers:</b> roughly $4B+ every year for decades (dipped near $2.8B in 2020, peaked again
+      by 2025) — high single digits as a % of revenue, spent on a product everyone already knows.</li>
+      <li><b>Where/how:</b> TV, sports and event sponsorships (Olympics, World Cup), out-of-home ubiquity,
+      music/culture tie-ins. Almost zero direct response — it's 100% lane-1 memory maintenance: link the
+      red can to happiness so it's the default at the cooler.</li>
+      <li><b>The lesson they prove:</b> stopping is expensive. Coke advertises forever because memory decays;
+      share of mind converts to share of market at the moment of purchase.</li>
+      <li><b>Implement at CHT:</b> consistency beats intensity. Same colors, same tagline, same face on
+      every hanger, sign, post, and truck for years. Your yard signs and vehicle magnets ARE your Coke
+      billboard — memory maintenance for the day a neighbor's internet dies.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>GEICO — ~$2B/yr at peak — the DR + brand hybrid</h2>
+    <ul class="compliance">
+      <li><b>The numbers:</b> peaked over $2B/yr (top-5 US advertiser, outspending Nike and Apple); grew
+      from ~2.5% to ~14% auto-insurance share from 1995–2020, tracking ad investment almost 1:1 — analyses
+      cite a near-perfect correlation between its spend and share growth.</li>
+      <li><b>Where/how:</b> saturation TV + digital with ONE unchanging promise — "15 minutes could save you
+      15% or more" — delivered through a portfolio of mascots (gecko, caveman) so a boring product stays
+      entertaining. Every ad drives to a quote, which is measured.</li>
+      <li><b>The cautionary tale:</b> GEICO cut ad spend ~58% in 2022–23 to protect margins — and bled market
+      momentum while Progressive kept spending. Going dark costs share.</li>
+      <li><b>Implement at CHT:</b> pick your 15-15 line — e.g. "Free 2-minute address check" — and put it on
+      EVERYTHING, unchanged, for years. Be the character: "Sam from Complete Home" on every video is your
+      gecko. And never fully stop marketing to save money in a slow month; that's when share is cheapest.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>BlackRock — ~$1B/yr on ~$20B revenue — trust at scale</h2>
+    <ul class="compliance">
+      <li><b>The numbers:</b> ~$1.1B marketing (2024 est.) managing $10T+ — the LOWEST ad-to-scale ratio on
+      this page, because reputation does the acquisition.</li>
+      <li><b>Where/how:</b> thought leadership over ads — research reports, market outlooks, the CEO's
+      annual letter that financial media covers as news, webinars, LinkedIn, advisor education (they even
+      publish marketing playbooks FOR financial advisors). iShares consumer ads stay education-first:
+      "here's how ETFs work," not "buy now." Tone: calm, data-forward, credentialed.</li>
+      <li><b>The lesson they prove:</b> in trust-gated purchases, teaching beats pitching. The expert who
+      educates gets the deferred decision.</li>
+      <li><b>Implement at CHT:</b> this is your SEO tab's soul. "Is fiber available in Temecula? The honest
+      guide" makes you the BlackRock of Inland Empire connectivity. Your recap posts, availability guides,
+      and plain-English explainers are Larry Fink letters at street scale — and they're free.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Quick hits from other giants</h2>
+    <ul class="compliance">
+      <li><b>Progressive (insurance):</b> proof of character continuity — Flo has run since 2008. Changing
+      campaigns is expensive; changing characters is worse. Pick a face and keep it.</li>
+      <li><b>Nike:</b> sells identity, not shoes ("you're an athlete"). Your version: sell "a home that just
+      works" — customers buy who they become, not the router.</li>
+      <li><b>Amazon:</b> pure performance machine — everything measured, tested, reallocated. Their habit at
+      your scale is the Budget tab ritual: monthly CAC recompute + move money to the winner.</li>
+      <li><b>McDonald's:</b> local store marketing inside a national brand — franchisees fund community
+      sponsorships because locals buy local. Validates your youth-sports banners and church bulletins.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Spend vs. strategy — the comparison table</h2>
+    <div style="overflow-x:auto;">
+    <table class="budget-table">
+      <thead>
+        <tr><th>Company / Sector</th><th>Est. Annual Ad Spend</th><th>~% of Revenue</th><th>Primary Lever</th><th>What to Steal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Coca-Cola (CPG)</td><td>$4–5B</td><td>~9–10%</td><td>Brand emotion + ubiquity</td><td>Never-changing identity; always-on presence</td></tr>
+        <tr><td>GEICO (insurance)</td><td>~$2B peak</td><td>~5% of premiums</td><td>DR + entertainment hybrid</td><td>One promise forever; a character; never go dark</td></tr>
+        <tr><td>AT&amp;T (telecom)</td><td>~$2.6B</td><td>~2%</td><td>Brand air-cover + geo harvest</td><td>Only advertise serviceable addresses</td></tr>
+        <tr><td>ADT (security)</td><td>Hundreds of $M</td><td>~high single digits</td><td>Trust + lead modeling</td><td>Weekly budget reallocation by CAC</td></tr>
+        <tr><td>SimpliSafe (security)</td><td>&lt;$100M</td><td>~10–15%</td><td>Tracked direct response</td><td>Unique code per channel</td></tr>
+        <tr><td>BlackRock (finance)</td><td>~$1.1B</td><td>&lt;1% of ~$20B rev</td><td>Authority / education</td><td>Teach, don't pitch; content compounds</td></tr>
+        <tr><td>Ring (smart home)</td><td>Moderate paid</td><td>low — UGC subsidized</td><td>Customer content flywheel</td><td>Customer stories as free creative</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="budget-note">
+      Read the pattern: <b>higher-trust, lower-frequency purchases spend less on ads and more on authority;
+      commodity, high-frequency products spend the most on pure brand.</b> Your services are mid-frequency,
+      high-trust — which is why the winning mix below is DR + authority with a thin brand layer, not
+      Coke-style saturation.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>The free research every CMO quotes (upgrade to the playbook above)</h2>
+    <ul class="compliance">
+      <li><b>60/40 rule (Binet &amp; Field, IPA):</b> long-term winners split roughly 60% brand-building /
+      40% activation. Local translation: your paid channels are activation — make sure the free brand layer
+      (SEO, signage, community, GBP) never drops below ~a third of your total effort.</li>
+      <li><b>95:5 rule (LinkedIn B2B Institute):</b> ~95% of buyers aren't in-market today. Channels that
+      "didn't convert this week" may be building the memory that converts in month four — judge brand
+      channels on a 6-month window.</li>
+      <li><b>ESOV (excess share of voice):</b> brands whose share of voice exceeds their share of market
+      grow, almost mechanically. In one neighborhood, being the loudest local presence (signs + posts +
+      knocks) is achievable on a tiny budget — pick territories where you CAN out-voice everyone.</li>
+      <li><b>Distinctive assets (Ehrenberg-Bass):</b> consistent color/logo/face/tagline are worth more
+      than clever new campaigns. Audit: would a neighbor recognize a CHT ad with the name covered? If not,
+      tighten the visual system before spending more.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>The verdict — 7 cross-industry strategies to implement now</h2>
+    <ul class="compliance">
+      <li><b>1. One promise, forever (GEICO):</b> adopt "Free 2-minute address check" (or your version) as
+      the unchanging line on every asset in every tab of this tool. Repetition compounds; novelty resets.</li>
+      <li><b>2. Be the character (GEICO/Progressive):</b> one consistent face — you — in every video,
+      hanger photo, and group post. Local trust attaches to people, not LLCs.</li>
+      <li><b>3. Teach, don't pitch (BlackRock):</b> one educational asset per week (SEO tab calendar). In a
+      trust-gated sale, the educator wins the deferred decision.</li>
+      <li><b>4. Never go dark (Coke / GEICO's mistake):</b> keep a $0-cost floor running in slow months —
+      GBP posts, community posts, signage. Memory decays fast; competitors fill silence.</li>
+      <li><b>5. Measure like Amazon, reallocate like ADT:</b> unique tracking per channel (SimpliSafe),
+      monthly CAC recompute in the Budget tab, move 20% from worst to best. This ritual is the single most
+      universal habit across every company on this page.</li>
+      <li><b>6. Customer content flywheel (Ring):</b> ask every happy install for a photo/speed-test clip
+      (with permission). One local story out-converts any ad you can buy.</li>
+      <li><b>7. LTV math, not click math (industry-wide):</b> judge channels on payback period against
+      commission value, not lead cost. A $200-CAC channel that closes sticky bundle customers beats a
+      $40-CAC channel that closes churners — that's how the whole security industry stays profitable.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== CMO WISDOM ===================== -->
+<div class="panel" id="cmo">
+  <div class="notice blue">
+    The best <b>free</b> advice ever published by the people who run marketing at the biggest companies —
+    pulled from their public talks, LinkedIn posts, YouTube lectures, books, and columns. Each card: who
+    they are, the advice in plain English, where to get it free, and the CHT move it translates to.
+  </div>
+
+  <div class="card">
+    <h2>Marc Pritchard — Chief Brand Officer, P&amp;G (world's biggest advertiser)</h2>
+    <ul class="compliance">
+      <li><b>The advice:</b> "Raise the bar on creative, cut the waste." Most ad money is wasted on
+      forgettable creative and bad placements; a great ad is the biggest multiplier on spend. Win attention
+      in the first 1–2 seconds, brand early, and aim for broad reach with superior product messaging —
+      don't over-narrow your targeting.</li>
+      <li><b>Free where:</b> his ANA and Cannes Lions keynotes are on YouTube; widely covered in Ad Age /
+      Marketing Week.</li>
+      <li><b>CHT move:</b> before raising budget, rewrite the ad. Test 3 Hook Lab variants at $5/day each,
+      kill the losers, then scale — creative quality is the cheapest CAC lever you have. Put "Complete Home
+      Today" and the offer in the first line/second of everything.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Byron Sharp &amp; the Ehrenberg-Bass Institute — the CMOs' textbook</h2>
+    <ul class="compliance">
+      <li><b>The advice:</b> brands grow through <b>mental availability</b> (being remembered in buying
+      moments) + <b>physical availability</b> (being easy to buy), built with <b>distinctive assets</b> —
+      consistent colors, logo, face, sound. Reach light buyers; don't obsess over loyalists. This is the
+      research Coca-Cola's and Mars' marketing leadership publicly runs on.</li>
+      <li><b>Free where:</b> "How Brands Grow" lectures and interviews on YouTube; Ehrenberg-Bass publishes
+      summaries free.</li>
+      <li><b>CHT move:</b> lock your distinctive assets (navy/gold, logo, "Sam from Complete Home," one
+      tagline) and never redesign them. Mental availability = signage/GBP/community presence; physical
+      availability = QR on everything, quote form two taps away, phone answered.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Les Binet &amp; Peter Field — "The Long and the Short of It" (IPA)</h2>
+    <ul class="compliance">
+      <li><b>The advice:</b> the most-cited effectiveness research in marketing: split spend roughly
+      <b>60% brand-building / 40% sales activation</b>. Activation (offers, lead ads) spikes fast then dies;
+      brand compounding drives long-term profit. Also: grow <b>share of voice above share of market</b>
+      (ESOV) and you'll grow; go silent and you shrink.</li>
+      <li><b>Free where:</b> their IPA/EffWorks talks are on YouTube; summary decks circulate free on
+      LinkedIn.</li>
+      <li><b>CHT move:</b> your composite playbook already leans activation-heavy (normal for local) — but
+      protect the brand 30–40%: SEO content, signage, sponsorships, GBP, community presence. That's the
+      layer that makes next year's leads cheaper than this year's.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>LinkedIn B2B Institute — the 95:5 rule</h2>
+    <ul class="compliance">
+      <li><b>The advice:</b> at any moment, ~95% of your market is NOT shopping; only ~5% is in-market now.
+      Performance ads harvest the 5%; brand presence builds memory with the 95% so you're the first call
+      when their contract ends, internet dies, or they move.</li>
+      <li><b>Free where:</b> the B2B Institute publishes all its research free at linkedin.com/business —
+      no paywall.</li>
+      <li><b>CHT move:</b> this is why door hangers on no-answers, yard signs, and weekly community posts
+      matter even with no immediate sale: you're banking memory with the 95%. Judge those channels on
+      6-month lead flow, not this week's closes.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Gary Vaynerchuk — CEO, VaynerMedia (LinkedIn / IG / YouTube firehose)</h2>
+    <ul class="compliance">
+      <li><b>The advice:</b> "Day-trade attention" — attention is the asset; buy/earn it wherever it's
+      currently underpriced (right now: short vertical video, local organic). "Jab, jab, jab, right hook":
+      give value 3x before you ask for the sale. "Document, don't create": filming your real workday beats
+      polished ads. And his small-business staple: $0 local social — answer every comment, post every day.</li>
+      <li><b>Free where:</b> daily on his LinkedIn, IG, TikTok, and YouTube (GaryVee); books summarized free
+      in hundreds of clips.</li>
+      <li><b>CHT move:</b> your D2D day IS the content — film it (video script builder above). Three helpful
+      community posts for every promo post. Reply to every comment within the hour; the algorithm and the
+      neighborhood both reward it.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Seth Godin — the most-read marketing blog on earth</h2>
+    <ul class="compliance">
+      <li><b>The advice:</b> serve the <b>smallest viable market</b> first — be indispensable to 100 people
+      before chasing 10,000. <b>Permission marketing</b>: earned attention (your list, your referrals)
+      beats rented attention (ads). <b>Purple Cow</b>: if the offer isn't remarkable — literally worth
+      remarking on — no ad budget fixes it.</li>
+      <li><b>Free where:</b> seths.blog — a free post every single day since forever; talks all over
+      YouTube.</li>
+      <li><b>CHT move:</b> dominate ONE zip code completely before expanding the map. Grow the email/SMS
+      list you own (permission) at every touch. Make the service remarkable: install-day photo text,
+      week-one check-in call — the stuff neighbors mention over the fence.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Rory Sutherland — Vice Chairman, Ogilvy (the reframing master)</h2>
+    <ul class="compliance">
+      <li><b>The advice:</b> value is perception — change the frame, not the price. The famous example: the
+      problem isn't the train being slow, it's the wait feeling long. Don't discount; make the experience
+      feel better, safer, smarter. Small "costly signals" (a handwritten note, showing up on time in a clean
+      shirt) buy disproportionate trust.</li>
+      <li><b>Free where:</b> his TED talks and "Alchemy" interviews rack up millions of free YouTube views;
+      constant free posting on LinkedIn/X.</li>
+      <li><b>CHT move:</b> sell certainty, not megabits — "connected by move-in day," "we handle the whole
+      switch." When price objections hit, add reassurance (install guarantee, local number that answers)
+      instead of cutting commission. Uniformed rep + branded truck + printed leave-behind = costly signals
+      that close doors.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Category CMO patterns worth copying (from their public playbooks)</h2>
+    <ul class="compliance">
+      <li><b>Progressive's marketing org (Flo era):</b> character continuity for 15+ years, and famously
+      "safe is risky" — distinctive beats polished. Keep your face and tagline until you're bored of them,
+      then keep them 10 more years.</li>
+      <li><b>SimpliSafe's growth team:</b> every channel gets a unique code; creative tone deliberately calm
+      against ADT's alarm-bells — positioning against the leader's tone is free differentiation. Your
+      version: relaxed, honest, "worst case you keep what you have."</li>
+      <li><b>Liquid Death's marketing (the case study every CMO cites):</b> entertainment-first content made
+      a $1B brand out of canned water with almost no traditional media — proof the Hook Lab / video-script
+      route can outwork budget at any scale.</li>
+      <li><b>ADT's stated approach (10-K):</b> "lead modeling" — spend follows measured lead cost weekly.
+      The least glamorous advice on this page and the most profitable: your Budget tab, used monthly,
+      IS a Fortune-500 marketing department.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>The distilled checklist — what all of them agree on</h2>
+    <ul class="compliance">
+      <li><b>Creative quality is the cheapest growth lever</b> (Pritchard) → test 3 hooks before raising any budget.</li>
+      <li><b>Consistency compounds</b> (Sharp, Binet &amp; Field, Progressive) → same assets, same promise, for years.</li>
+      <li><b>Most of the market isn't shopping yet</b> (95:5) → stay visible between purchase moments.</li>
+      <li><b>Give before you ask</b> (Vaynerchuk, Godin) → 3 value touches per promo touch, grow the list you own.</li>
+      <li><b>Reframe before you discount</b> (Sutherland) → sell certainty and handled-for-you, protect margin.</li>
+      <li><b>Measure and reallocate relentlessly</b> (ADT, SimpliSafe, Amazon) → unique codes + monthly CAC ritual.</li>
+      <li><b>Small market first</b> (Godin) → own one zip code, then the next.</li>
+    </ul>
+  </div>
+</div>
+
 <!-- ===================== BUDGET ===================== -->
 <div class="panel" id="budget">
   <div class="notice blue">
@@ -1036,7 +1686,7 @@ function fillCities(id){
     sel.appendChild(o);
   });
 }
-['fb_city','gg_city','cl_city','mk_city','pr_city','ra_city','d2d_city','adt_city'].forEach(fillCities);
+['fb_city','gg_city','cl_city','mk_city','pr_city','ra_city','d2d_city','adt_city','cm_city','ex_city'].forEach(fillCities);
 
 const budgetChannels = [
   {key:"fbig", name:"Facebook / Instagram"},
@@ -1051,7 +1701,8 @@ const budgetChannels = [
   {key:"seo", name:"SEO / Organic (content cost)"},
   {key:"mail", name:"Direct Mail / EDDM"},
   {key:"referral", name:"Referral Program"},
-  {key:"partners", name:"Partnerships (realtors, movers, HOAs)"}
+  {key:"partners", name:"Partnerships (realtors, movers, HOAs)"},
+  {key:"community", name:"Community Posts (organic)"}
 ];
 
 function buildBudgetTable(){
@@ -1138,7 +1789,9 @@ const benchmarks = [
   {key:"referral", panel:null, name:"Referral Program", cpl:[10,40], close:[30,50], cac:[25,100],
    defBudget:200, note:"Cheapest real channel. ⚠ Cash incentives on ADT/DPS deals need DPS written approval — run it on internet sales."},
   {key:"partners", panel:"untapped", name:"Partnerships (realtors/movers/HOAs)", cpl:[0,20], close:[25,40], cac:[50,200],
-   defBudget:100, note:"Pay-per-close referral deals; budget = coffee, cards, and thank-yous. Highest-trust leads you can get."}
+   defBudget:100, note:"Pay-per-close referral deals; budget = coffee, cards, and thank-yous. Highest-trust leads you can get."},
+  {key:"community", panel:"community", name:"Community Posts (organic)", cpl:[0,5], close:[15,30], cac:[5,50],
+   defBudget:0, note:"Cost = your time. FB Groups / Nextdoor / Reddit leads come warm because you showed up as a neighbor first."}
 ];
 
 const mid = r => (r[0]+r[1])/2;
@@ -1230,6 +1883,346 @@ const keywordSets = {
 };
 
 function cityTag(city){ return "#"+city.replace(/\s+/g,''); }
+
+/* ===== Community post generator ===== */
+/* ===== Extra asset generator (offline & relationship channels) ===== */
+/* ===== Hook Lab: copywriting-framework variants ===== */
+function genHooks(){
+  const fw = document.getElementById('hl_framework').value;
+  const service = document.getElementById('ex_service').value;
+  const city = document.getElementById('ex_city').value;
+  const biz = document.getElementById('ex_biz').value || "Complete Home Today";
+  const cta = document.getElementById('ex_cta').value || "(555) 555-5555";
+  const svcWord = {
+    fiber:"fiber internet", bundle:"internet + home security",
+    switch:"internet service", streaming:"high-speed internet"
+  }[service];
+  let v = [];
+  let notes = "";
+
+  if(fw === "pas"){
+    v = [
+"Still buffering during the game? (Problem) Every month you wait, you're paying full price for half the speed your address might support. (Agitate) One free 2-minute check tells you exactly what "+city+" options you're missing. (Solve) → "+cta,
+"Video calls freezing when the kids stream? (Problem) It's not your router — it's the plan your address outgrew, and it gets worse every device you add. (Agitate) "+biz+" checks what's actually available at your address, free. (Solve) → "+cta,
+"Paying more every year for the same slow speed? (Problem) Loyalty is the most expensive plan in "+city+". (Agitate) Two minutes with our local team shows you every option at your exact address. (Solve) → "+cta ];
+    notes = "PAS is the highest-converting cold-traffic framework — the agitate line does the selling. Keep it truthful, never fear-mongering.";
+  }
+  else if(fw === "aida"){
+    v = [
+"YOUR ADDRESS DECIDES YOUR INTERNET. (Attention) Two houses on the same "+city+" street can have totally different "+svcWord+" options. (Interest) A free 2-minute check shows what yours qualifies for — many neighbors are surprised. (Desire) Call "+cta+" or scan to check now. (Action)",
+"STOP GUESSING. START CHECKING. (Attention) "+biz+" runs free address checks across "+city+". (Interest) Plain-English options, local team, install handled for you. (Desire) "+cta+" — takes 2 minutes. (Action)",
+"NEW OPTIONS JUST OPENED IN "+city.toUpperCase()+". (Attention) Availability changes street by street as networks expand. (Interest) Find out if yours made the list before your next bill. (Desire) Free check: "+cta+". (Action)" ];
+    notes = "AIDA suits headlines + short-body formats: postcards, GBP posts, Craigslist. Attention line goes in the biggest font.";
+  }
+  else if(fw === "bab"){
+    v = [
+"BEFORE: three bars of Wi-Fi, buffering, mystery fees. AFTER: whole-home speed, one clear bill, a local human who answers. BRIDGE: a free 2-minute address check with "+biz+". → "+cta,
+"BEFORE: moving-week chaos, no internet till 'sometime next month.' AFTER: connected by move-in day, security set up same visit. BRIDGE: one call to your local "+city+" team. → "+cta,
+"BEFORE: paying the loyalty tax. AFTER: the best plan your address actually supports. BRIDGE: we check, you choose, we handle the switch. → "+cta ];
+    notes = "BAB paints the outcome — strongest for new movers and video scripts (the before/after is literally filmable).";
+  }
+  else if(fw === "proof"){
+    v = [
+"\"We checked, switched, and it took one afternoon.\" That's the review we hear most in "+city+". Free 2-minute address check: "+cta,
+"Your neighbors on [street/area] already checked their addresses — several found faster options they didn't know existed. Yours takes 2 minutes: "+cta,
+"Local "+city+" team. Real reviews. Zero-pressure address checks all week. See why neighbors recommend "+biz+" → "+cta ];
+    notes = "Swap in REAL review lines and real (permissioned) street names as you collect them — specificity is what makes proof convert. Never invent reviews.";
+  }
+  else if(fw === "question"){
+    v = [
+"When's the last time you checked what internet your "+city+" address actually qualifies for? (Most people: never.) Free 2-minute check → "+cta,
+"What if the best plan on your street isn't the one you're on? One free check settles it → "+cta,
+"Quick question, "+city+": is your internet bill going up while your speed stays the same? Let's check your options — free, 2 minutes → "+cta ];
+    notes = "Question hooks stop the scroll and work as door-approach openers too — same line at the door and in the ad builds recall.";
+  }
+  else if(fw === "usthem"){
+    v = [
+"Big providers see an account number. We see a neighbor. "+biz+" is a local "+city+" team — free address checks, honest answers, installs handled. → "+cta,
+"No call centers. No scripts. Just a local "+city+" crew that checks your address, explains your options in plain English, and shows up when we say. → "+cta,
+"The big guys advertise everywhere. We knock on doors in "+city+" and answer our own phone. Free 2-minute address check → "+cta ];
+    notes = "Us-vs-Them is YOUR structural advantage — the giants can't out-local you. Keep the 'them' generic (no carrier names) for compliance.";
+  }
+  else if(fw === "objection"){
+    v = [
+"\"I don't want the hassle of switching.\" Fair — so we handle it: the check, the scheduling, the install, the old-service overlap. You just pick the plan. → "+cta,
+"\"It's probably not available at my house.\" Maybe! That's why the check is free and takes 2 minutes. Worst case: you confirm you already have the best option. → "+cta,
+"\"Sounds like a sales pitch.\" It's an address lookup. If nothing better exists at your address, we'll tell you straight and leave you be. → "+cta ];
+    notes = "Lead with the objection in quotes — people feel heard before they're pitched. Rotate through your reps' most-heard door objections.";
+  }
+  else { // urgency
+    v = [
+"Availability in "+city+" changes as networks expand — the option that wasn't there last year might be there now. Check while installation slots this month are open → "+cta,
+"New-mover tip: internet options are best sorted BEFORE moving week. Booking "+city+" installs now → free address check: "+cta,
+"Promotional windows on new plans don't last forever. Find out what your address qualifies for today — free, 2 minutes → "+cta ];
+    notes = "Honest urgency only: real install capacity, real availability changes, real promo windows. Fake countdowns burn local trust permanently — and specific pricing/promo claims for carriers need PV approval, so keep urgency generic.";
+  }
+
+  const text =
+"=== " + document.getElementById('hl_framework').selectedOptions[0].text + " — 3 variants ===\n" +
+"(Angle: " + svcWord + " · " + city + ")\n\n" +
+"VARIANT 1:\n" + v[0] + "\n\n" +
+"VARIANT 2:\n" + v[1] + "\n\n" +
+"VARIANT 3:\n" + v[2] + "\n\n" +
+"--- Framework notes ---\n" + notes + "\n" +
+"Testing: run all 3 at $5/day for 5–7 days (Meta A/B), keep the winner, kill the rest — the Pritchard rule: fix creative before raising budget.";
+
+  document.getElementById('hl_out').textContent = text;
+  document.getElementById('hl_out').classList.add('show');
+  document.getElementById('hl_copy').style.display='inline-block';
+}
+
+function genExtra(){
+  const type = document.getElementById('ex_type').value;
+  const service = document.getElementById('ex_service').value;
+  const city = document.getElementById('ex_city').value;
+  const biz = document.getElementById('ex_biz').value || "Your Business Name";
+  const cta = document.getElementById('ex_cta').value || "(555) 555-5555";
+  const name = document.getElementById('ex_name').value || "your local rep";
+  const a = angles[service];
+  const body = a.body.replace("{city}", city);
+  const svcWord = {
+    fiber:"fiber internet", bundle:"internet + home security",
+    switch:"internet options", streaming:"high-speed internet"
+  }[service];
+  let text = "";
+
+  if(type === "hanger"){
+    text =
+"=== DOOR HANGER — FRONT ===\n\n" +
+"SORRY WE MISSED YOU!\n\n" +
+name.charAt(0).toUpperCase()+name.slice(1) + " from " + biz + " stopped by.\n\n" +
+a.hook + "\n" +
+"Better " + svcWord + " may be available at THIS address — availability changes street by street.\n\n" +
+"✅ Free 2-minute address check\n" +
+"✅ Plain-English options, zero pressure\n" +
+"✅ Local " + city + " team\n\n" +
+"📞 " + cta + "\n" +
+"📱 Scan the QR code for an instant availability check\n\n" +
+"=== BACK ===\n" +
+body + "\n\n" +
+"\"We checked, switched, and it took one afternoon.\" — happy " + city + " customer\n\n" +
+biz + " · Locally operated · " + cta + "\n\n" +
+"--- Production notes ---\n" +
+"• Print 4.25x11\" on 14pt+ cardstock with die-cut handle; QR links to your quote form with ?src=hanger for tracking.\n" +
+"• Leave on EVERY no-answer door — turns dead knocks into a second touch (see Untapped tab).\n" +
+"• Generic/non-branded — no PV pre-approval needed. Check local ordinances on door literature.";
+  }
+  else if(type === "postcard"){
+    text =
+"=== POSTCARD — FRONT (big type over photo) ===\n\n" +
+a.hook + "\n" +
+"Find out what's ACTUALLY available at your " + city + " address.\n\n" +
+"=== BACK ===\n" +
+body + "\n\n" +
+"Free address check — takes 2 minutes:\n" +
+"📞 " + cta + "\n" +
+"📱 Or scan the QR code\n\n" +
+"NEW TO THE AREA? Ask about our new-mover setup: internet + home security handled in one visit.\n\n" +
+biz + " · Local " + city + " team\n\n" +
+"--- Production notes ---\n" +
+"• EDDM Retail: 6.25x9\" hits every mailbox on chosen carrier routes ~$0.25/pc postage; pick routes around new construction.\n" +
+"• Plan a 3-touch cadence to the same routes (weeks 1, 4, 8) — Spectrum-style repetition is what converts.\n" +
+"• Use a unique QR/number per drop (?src=eddm1) so the Budget tab gets real CAC data.\n" +
+"• Generic/non-branded — no PV pre-approval needed.";
+  }
+  else if(type === "video"){
+    text =
+"=== 30-SECOND VERTICAL VIDEO SCRIPT (Shorts / TikTok / Reels) ===\n\n" +
+"HOOK (0–3s, face to camera, at a front door or truck):\n" +
+"\"" + a.hook + " Here's what nobody in " + city + " tells you...\"\n\n" +
+"PROBLEM (3–10s, walking):\n" +
+"\"Your internet options are decided by your exact ADDRESS — not your zip code. Two houses on the same street can have totally different options. Most people never check.\"\n\n" +
+"PROOF (10–20s, b-roll: speed test on phone, install shot, happy customer wave):\n" +
+"\"" + body + " I check addresses all day — takes me about two minutes.\"\n\n" +
+"CTA (20–30s, face to camera):\n" +
+"\"Want me to check yours? Link in bio or call " + cta + ". Worst case, you find out you already have the best deal. I'm " + name.charAt(0).toUpperCase()+name.slice(1) + " with " + biz + " — see you at the door. 👊\"\n\n" +
+"ON-SCREEN TEXT: \"FREE address check · " + city + "\"\n" +
+"CAPTION: Your address decides your internet options — most people never check. Free 2-min check, link in bio. #" + city.replace(/\s+/g,'') + " #fiberinternet #" + city.replace(/\s+/g,'') + "homes\n\n" +
+"--- Production notes ---\n" +
+"• Film vertical 9:16 on your phone, captions on (85% watch muted), natural light.\n" +
+"• Day-in-the-life D2D content doubles as rep recruiting (see Untapped tab).\n" +
+"• Generic/non-branded — no carrier names on screen or in speech.";
+  }
+  else if(type === "sign"){
+    text =
+"=== YARD SIGN (18x24\", readable at 30 mph) ===\n\n" +
+"Line 1 (huge):  FASTER INTERNET?\n" +
+"Line 2:         Free address check — 2 minutes\n" +
+"Line 3:         " + cta + "\n" +
+"Line 4 (small): " + biz + " · Local " + city + " team\n" +
+"+ QR code, bottom right\n\n" +
+"=== VEHICLE MAGNET / WRAP (per door) ===\n\n" +
+biz.toUpperCase() + "\n" +
+"Internet & Home Connectivity · " + city + "\n" +
+"\"Is your address getting the best deal?\"\n" +
+cta + "  ·  QR code\n\n" +
+"--- Production notes ---\n" +
+"• Max 8 words readable per glance; QR big enough to scan from a parked position.\n" +
+"• Place signs at customer homes right after install (ask permission — offer a small thank-you) and at busy intersections where permitted.\n" +
+"• Magnets: $60–120/pair; thousands of impressions/mo while reps drive territory (see Untapped tab).\n" +
+"• Generic/non-branded — your CHT branding only, no carrier marks.";
+  }
+  else if(type === "realtor"){
+    text =
+"Subject: A closing-gift idea your clients will actually use (" + city + ")\n\n" +
+"Hi [First name],\n\n" +
+"I'm " + name.charAt(0).toUpperCase()+name.slice(1) + ", owner of " + biz + " here in " + city + ". Quick idea for your closing packets:\n\n" +
+"Every buyer's week-one headache is utilities — especially internet, since options are address-specific and confusing. We handle that for them: a free availability check, plain-English options for " + svcWord + ", and a scheduled install so they're connected by move-in day. Home security setup too, if they want it.\n\n" +
+"For you it's a zero-cost concierge perk that makes your closing gift more useful; for your client it's one less moving-week problem. I can send you a small stack of co-branded \"New Home Connectivity\" cards for your packets this week.\n\n" +
+"Worth a 10-minute coffee? I'm buying.\n\n" +
+name.charAt(0).toUpperCase()+name.slice(1) + "\n" + biz + " · " + cta + "\n\n" +
+"--- Outreach notes ---\n" +
+"• Target: 20 realtors + 10 property managers per city; follow up once after 4 days, then quarterly.\n" +
+"• Pay-per-close referral fees are fine on the internet side; ⚠ ADT/DPS referral incentives need DPS written approval first.\n" +
+"• Also works nearly verbatim for moving companies and storage facilities (see Untapped tab).";
+  }
+  else if(type === "referral"){
+    text =
+"=== REFERRAL PROGRAM BLURB (email footer / leave-behind / post) ===\n\n" +
+"KNOW A NEIGHBOR WITH SLOW INTERNET? 🎁\n\n" +
+"Refer a friend to " + biz + " and when their service is installed, we'll send you a $[XX] thank-you. No limit — refer three neighbors, get three rewards.\n\n" +
+"How it works:\n" +
+"1. Tell them to mention YOUR name when they call " + cta + " (or share your personal referral link).\n" +
+"2. We do their free address check and handle setup.\n" +
+"3. Their install completes → your reward goes out that week.\n\n" +
+"Easiest money on the block — because good internet news travels over the fence anyway.\n\n" +
+"--- Program notes ---\n" +
+"• Run this on INTERNET sales. ⚠ Cash incentives tied to ADT/DPS security deals require DPS written approval before launch.\n" +
+"• Set the reward between $25–$100; pay fast — speed of payout drives repeat referrals.\n" +
+"• Track with a 'referred by' field in your CRM/lead form so the Budget tab shows true referral CAC.";
+  }
+  else { // winback
+    text =
+"=== WIN-BACK SMS (aged leads / old quotes) ===\n\n" +
+"Version A (quote never closed):\n" +
+"\"Hi [Name], it's " + name.charAt(0).toUpperCase()+name.slice(1) + " w/ " + biz + " — we checked your address a while back. Availability & offers in " + city + " have changed since then. Want a fresh 2-min check? Reply YES and I'll run it. Reply STOP to opt out.\"\n\n" +
+"Version B (seasonal nudge):\n" +
+"\"Hi [Name], " + name.charAt(0).toUpperCase()+name.slice(1) + " from " + biz + ". Quick heads up: new " + svcWord + " options just opened up in parts of " + city + ". Free address check if you're curious — reply YES. Reply STOP to opt out.\"\n\n" +
+"--- Compliance & cadence notes ---\n" +
+"• TCPA/CTIA: only text leads who gave prior express consent when they requested a quote; honor STOP instantly; send 8am–8pm local; identify your business in every message (done above).\n" +
+"• Cadence: max 1 win-back text per quarter per lead. One text, one follow-up if they reply — never a drip barrage.\n" +
+"• These convert at some of the lowest CAC you'll ever see because the lead already knows you (see Budget tab).";
+  }
+
+  document.getElementById('ex_out').textContent = text;
+  document.getElementById('ex_out').classList.add('show');
+  document.getElementById('ex_copy').style.display='inline-block';
+}
+
+function genCommunity(){
+  const platform = document.getElementById('cm_platform').value;
+  const service = document.getElementById('cm_service').value;
+  const city = document.getElementById('cm_city').value;
+  const biz = document.getElementById('cm_biz').value || "Your Business Name";
+  const cta = document.getElementById('cm_cta').value || "(555) 555-5555";
+  const name = document.getElementById('cm_name').value || "a local neighbor";
+  const a = angles[service];
+  const body = a.body.replace("{city}", city);
+  let text = "";
+
+  const svcWord = {
+    fiber: "fiber internet",
+    bundle: "internet + home security bundles",
+    switch: "internet options",
+    streaming: "high-speed internet"
+  }[service];
+
+  if(platform === "fbgroup"){
+    text =
+"Hi neighbors! 👋 " + name.charAt(0).toUpperCase()+name.slice(1) + " here — I run " + biz + ", a small local company serving " + city + ".\n\n" +
+a.hook + " " + body + "\n\n" +
+"If you're curious what's actually available at your address, I'm happy to check for you — takes two minutes, zero pressure, and I'll tell you straight if what you have is already your best option.\n\n" +
+"Comment below or message me, or reach us at " + cta + ".\n\n" +
+"--- Posting notes ---\n" +
+"• Read the group's rules first — many allow business posts only in weekly promo threads or on set days.\n" +
+"• Post from your PERSONAL profile (groups distrust page posts); mention the business naturally.\n" +
+"• Before promoting, spend a week answering questions in the group so you're a known helpful face.\n" +
+"• Also search the group for old \"internet recommendations?\" threads and reply there — evergreen leads.\n" +
+"• Generic/non-branded: safe under the social media lane, no PV pre-approval needed.";
+  }
+  else if(platform === "nextdoor"){
+    text =
+"Hello " + city + " neighbors!\n\n" +
+a.hook + " " + body + "\n\n" +
+"I'm " + name.charAt(0).toUpperCase()+name.slice(1) + " with " + biz + " — we're local and we help households here figure out what " + svcWord + " are actually available at their address (availability really does vary street by street).\n\n" +
+"Happy to do a free address check for anyone curious. No obligation — worst case you confirm you already have the best setup.\n\n" +
+biz + " · " + cta + "\n\n" +
+"--- Posting notes ---\n" +
+"• Claim your free Nextdoor Business Page first, then publish this as a Business Post.\n" +
+"• On your personal account, watch for \"can anyone recommend an internet provider?\" threads — replying there converts better than any post.\n" +
+"• Keep it neighborly; Nextdoor removes anything that reads like a blast ad.\n" +
+"• Generic/non-branded: no PV pre-approval needed.";
+  }
+  else if(platform === "reddit"){
+    text =
+"Title: " + a.hook.replace(/\?$/,"") + "? What " + city + " residents should know\n\n" +
+"Body:\n" +
+"Full transparency up front: I work in the internet/home-connectivity space locally (" + biz + "), so take this with that in mind — but I see the same questions here constantly, so here's the straight version.\n\n" +
+body + " A few things most people don't realize:\n" +
+"• Availability is address-specific — your neighbor across the street can have different options than you.\n" +
+"• \"Up to\" speeds on cable plans are shared; fiber is symmetrical (upload = download), which is what matters for video calls and uploads.\n" +
+"• You can almost always check availability without committing to anything.\n\n" +
+"Happy to answer questions in the comments, and if anyone wants me to check their address, DM me. Mods, if this crosses a line, delete away — no hard feelings.\n\n" +
+"Reach: " + cta + "\n\n" +
+"--- Posting notes ---\n" +
+"• Check the subreddit's self-promo rules FIRST (r/InlandEmpire, r/Temecula, r/Murrieta, r/Riverside, etc.).\n" +
+"• Reddit runs on the 9:1 rule — nine helpful comments for every promotional post. Build comment karma in the sub before posting.\n" +
+"• Being upfront about your affiliation is what keeps the post alive; hidden shilling gets banned.\n" +
+"• Generic/non-branded: no PV pre-approval needed.";
+  }
+  else if(platform === "gbp"){
+    text =
+"📶 " + a.hook + "\n\n" +
+body + " " + biz + " does free address checks for " + city + " households — find out exactly what's available where you live.\n\n" +
+"Call " + cta + " or tap the button below.\n\n" +
+"--- Posting notes ---\n" +
+"• Post as a Google Business Profile \"Update\"; set the CTA button to \"Call now\" or \"Learn more\" → your quote form.\n" +
+"• Keep the visible text under ~300 characters (this fits) and attach a photo — posts with images get ~2x clicks.\n" +
+"• Post weekly; GBP activity feeds your Maps ranking (see the SEO tab).\n" +
+"• Generic/non-branded: no PV pre-approval needed.";
+  }
+  else if(platform === "linkedin"){
+    text =
+"Every week I talk to " + city + " homeowners who are paying for internet that can't keep up with how they actually live — remote work, streaming, smart-home devices, security cameras.\n\n" +
+"The fix is usually simpler than people think: knowing what's actually available at your specific address. That's the whole job at " + biz + " — we check, we explain the options in plain English, and we handle the setup.\n\n" +
+"Two things I'm always glad to do:\n" +
+"1️⃣ Free address checks for anyone in the " + city + " area — DM me.\n" +
+"2️⃣ Talk to driven people about joining our field team (1099, commission, real training). If you know someone hungry, send them my way.\n\n" +
+biz + " · " + cta + "\n\n" +
+"--- Posting notes ---\n" +
+"• LinkedIn doubles as your recruiting channel — this post works for both customers and rep candidates.\n" +
+"• Brand-not-offer framing keeps it compliant and keeps carrier names out of recruiting content.\n" +
+"• Post 2–3x/week; comment on local business posts to grow reach.";
+  }
+  else if(platform === "alignable"){
+    text =
+"Hi fellow " + city + " business owners! 👋\n\n" +
+"I'm " + name.charAt(0).toUpperCase()+name.slice(1) + ", owner of " + biz + ". We help local households and small businesses get set up with " + svcWord + " — free address checks, plain-English options, handled installs.\n\n" +
+"Two ways we might help each other:\n" +
+"• If your customers ever ask about internet or home security (realtors, property managers, movers, contractors — that's you!), I'd love to set up a simple referral arrangement.\n" +
+"• If your own shop's connectivity is holding you back, I'll check what's available at your business address, free.\n\n" +
+"Always happy to return referrals to businesses I trust. Let's connect!\n\n" +
+biz + " · " + cta + "\n\n" +
+"--- Posting notes ---\n" +
+"• Alignable is B2B — this targets referral partners (see Untapped tab), not end customers.\n" +
+"• ⚠ Referral rewards on ADT/DPS deals need DPS written approval; keep referral deals on the internet side.\n" +
+"• Generic/non-branded: no PV pre-approval needed.";
+  }
+  else { // x / twitter
+    const tags = hashtagSets[service].slice(0,3).concat([cityTag(city)]);
+    text =
+a.hook + " " + city + " households: find out what's actually available at your address — free check, no pressure. 📶\n\n" +
+cta + "\n" + tags.join(" ") + "\n\n" +
+"--- Posting notes ---\n" +
+"• Under 280 characters including tags — ready to post.\n" +
+"• Pin your best-performing version to your profile; reply to local \"internet is down/slow\" complaints helpfully.\n" +
+"• Generic/non-branded: no PV pre-approval needed.";
+  }
+
+  document.getElementById('cm_out').textContent = text;
+  document.getElementById('cm_out').classList.add('show');
+  document.getElementById('cm_copy').style.display='inline-block';
+}
 
 function genFB(){
   const service = document.getElementById('fb_service').value;
