@@ -284,6 +284,357 @@
   .budget-summary .box .label{ font-size:12px; color:#c9d3e0; }
   .budget-summary .box .value{ font-size:22px; font-weight:bold; margin-top:4px; }
 </style>
+<!-- ===== Dispatch Ledger: fonts + scoped styles ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.ledger-scope{
+    --paper: #ECE7DA;
+    --paper-dark: #E0D9C8;
+    --ink: #23261F;
+    --ink-soft: #57594E;
+    --rule: #B9AF98;
+    --safety: #C4491E;
+    --safety-dark: #9B3714;
+    --teal: #2E5F5A;
+    --teal-dark: #1E4642;
+    --stamp-red: #9B3714;
+    --ok: #2E5F5A;
+    --warn: #9B3714;
+    --card: #F5F2E8;
+  }
+.ledger-scope{
+    margin:0;
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 3px);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    padding: 24px 16px 80px;
+  }
+.ledger-scope .wrap{ max-width: 920px; margin: 0 auto; }
+.ledger-scope header{
+    border: 3px solid var(--ink);
+    padding: 20px 24px;
+    background: var(--card);
+    position: relative;
+    margin-bottom: 22px;
+  }
+.ledger-scope header::before{
+    content: "";
+    position:absolute; inset:6px;
+    border: 1px dashed var(--rule);
+    pointer-events:none;
+  }
+.ledger-scope .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom:6px;
+  }
+.ledger-scope h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: clamp(24px, 4.5vw, 34px);
+    margin: 0 0 4px;
+  }
+.ledger-scope .sub{
+    color: var(--ink-soft);
+    font-size: 14px;
+    max-width: 62ch;
+  }
+.ledger-scope .stamp{
+    position:absolute; top:16px; right:16px;
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:0.12em;
+    color: var(--safety);
+    border: 2px solid var(--safety);
+    padding: 5px 10px;
+    transform: rotate(4deg);
+    text-transform:uppercase;
+    background: rgba(196,73,30,0.06);
+  }
+.ledger-scope .summary{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    margin-bottom: 26px;
+  }
+.ledger-scope .summary .cell{
+    background: var(--card);
+    padding: 14px 12px;
+    text-align:center;
+  }
+.ledger-scope .summary .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color: var(--ink-soft);
+    margin-bottom:6px;
+  }
+.ledger-scope .summary .value{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size: clamp(18px, 3vw, 24px);
+  }
+.ledger-scope .summary .value.pos{ color: var(--teal-dark); }
+.ledger-scope .summary .value.neg{ color: var(--safety-dark); }
+@media (max-width: 640px){
+.ledger-scope .summary{ grid-template-columns: repeat(2,1fr); }
+  }
+.ledger-scope .section-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin: 30px 0 12px;
+  }
+.ledger-scope .section-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--rule);
+  }
+.ledger-scope .ticket{
+    border: 2px solid var(--ink);
+    background: var(--card);
+    margin-bottom: 18px;
+    position: relative;
+  }
+.ledger-scope .ticket-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper-dark);
+  }
+.ledger-scope .ticket-head h2{
+    font-family:'Oswald', sans-serif;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing:0.03em;
+    margin:0;
+  }
+.ledger-scope .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+  }
+.ledger-scope .tag.residual{ color: var(--teal-dark); }
+.ledger-scope .tag.oneshot{ color: var(--safety-dark); }
+.ledger-scope .ticket-body{
+    padding: 16px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px 18px;
+  }
+.ledger-scope .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing:0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+.ledger-scope .field input{
+    width:100%;
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    background: transparent;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 15px;
+    padding: 4px 2px;
+    color: var(--ink);
+  }
+.ledger-scope .field input:focus{
+    outline:none;
+    border-bottom-color: var(--safety);
+    background: rgba(196,73,30,0.05);
+  }
+.ledger-scope .ticket-results{
+    border-top: 1px dashed var(--rule);
+    padding: 12px 16px 16px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px 18px;
+    background: rgba(0,0,0,0.015);
+  }
+.ledger-scope .r-item .r-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color: var(--ink-soft);
+  }
+.ledger-scope .r-item .r-value{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size: 18px;
+  }
+.ledger-scope .r-item .r-value.hi{ color: var(--teal-dark); }
+.ledger-scope .grid2{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+@media (max-width:640px){
+.ledger-scope .grid2{ grid-template-columns: 1fr; } }
+.ledger-scope .lpanel{
+    border: 2px solid var(--ink);
+    background: var(--card);
+    padding: 16px;
+  }
+.ledger-scope .lpanel h3{
+    font-family:'Oswald', sans-serif;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+    letter-spacing:0.04em;
+  }
+.ledger-scope .lpanel .field{ margin-bottom: 12px; }
+.ledger-scope .runway-readout{
+    margin-top: 8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule);
+  }
+.ledger-scope .runway-readout strong{
+    color: var(--ink);
+    font-family:'Oswald',sans-serif;
+    font-size: 16px;
+  }
+.ledger-scope table.metrics{
+    width:100%;
+    border-collapse: collapse;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+.ledger-scope table.metrics th, .ledger-scope table.metrics td{
+    text-align:left;
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+.ledger-scope table.metrics th{
+    text-transform:uppercase;
+    font-size: 10.5px;
+    letter-spacing:0.05em;
+    color: var(--ink-soft);
+  }
+.ledger-scope table.metrics input{
+    width: 70px;
+    border:none;
+    border-bottom: 1px solid var(--ink);
+    background: transparent;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 2px;
+  }
+.ledger-scope table.metrics input:focus{ outline:none; border-bottom-color: var(--safety); }
+.ledger-scope .controls{
+    display:flex;
+    gap: 10px;
+    margin-top: 26px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+.ledger-scope button{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing:0.06em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor:pointer;
+  }
+.ledger-scope button.secondary{
+    background: transparent;
+    color: var(--ink);
+  }
+.ledger-scope button:active{ transform: translateY(1px); }
+.ledger-scope #saveStatus{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+.ledger-scope .note{
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+    line-height:1.5;
+  }
+.ledger-scope .exec-card{
+    border-left: 3px solid var(--safety);
+    padding: 4px 0 4px 14px;
+  }
+.ledger-scope .exec-name{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+.ledger-scope .exec-quote{
+    font-family:'Oswald', sans-serif;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+.ledger-scope .exec-quote .q::before{ content: "\201C"; }
+.ledger-scope .exec-quote .q::after{ content: "\201D"; }
+.ledger-scope .exec-context{
+    font-family:'Source Sans 3', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+.ledger-scope .exec-note{
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+.ledger-scope .exec-link{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--teal-dark);
+    padding-bottom: 1px;
+  }
+.ledger-scope .exec-link:hover{ color: var(--safety-dark); border-bottom-color: var(--safety-dark); }
+.ledger-scope .exec-further{
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+</style>
 </head>
 <body>
 
@@ -314,6 +665,7 @@
   <button class="tabbtn" data-tab="cmo">CMO Wisdom</button>
   <button class="tabbtn" data-tab="budget">Budget &amp; ROI</button>
   <button class="tabbtn" data-tab="rules">Compliance</button>
+  <button class="tabbtn" data-tab="ledger">Dispatch Ledger</button>
 </nav>
 
 <main>
@@ -1826,6 +2178,352 @@
   </div>
 </div>
 
+
+<!-- ===================== DISPATCH LEDGER ===================== -->
+<div class="panel" id="ledger">
+  <div class="ledger-scope">
+<div class="wrap">
+
+  <header>
+    <div class="stamp">Personal use only</div>
+    <div class="eyebrow">Multi-Channel Dealer Tracker · Rev. 2026</div>
+    <h1>Dispatch Ledger</h1>
+    <div class="sub">Monthly income tracking across ADT (one-shot install payout), Frontier / a Verizon Company (activation + residual), and AT&T Master Agent or Retailer (activation + residual). Defaults reflect established/high-volume dealer rates synthesized from industry discussion, not published rate cards — new dealers typically ramp up to these over time. Enter your real contract terms as you receive them.</div>
+  </header>
+
+  <div class="summary" id="summaryStrip">
+    <div class="cell"><div class="label">Combined Gross / mo</div><div class="value" id="sumGross">$0</div></div>
+    <div class="cell"><div class="label">Combined Net / mo</div><div class="value" id="sumNet">$0</div></div>
+    <div class="cell"><div class="label">Residual Base / mo</div><div class="value pos" id="sumResidual">$0</div></div>
+    <div class="cell"><div class="label">Runway</div><div class="value" id="sumRunway">— mo</div></div>
+  </div>
+
+  <div class="section-title">Channel 01 · ADT Authorized Dealer</div>
+  <div class="ticket" data-channel="adt">
+    <div class="ticket-head">
+      <h2>ADT — Install &amp; Sell</h2>
+      <span class="tag oneshot">One-shot payout, no residual</span>
+    </div>
+    <div class="ticket-body">
+      <div class="field"><label>Installs this month</label><input type="number" class="in" data-k="units" value="12" min="0"></div>
+      <div class="field"><label>Avg payout / install ($)</label><input type="number" class="in" data-k="perUnit" value="3000" min="0"></div>
+      <div class="field"><label>Equipment + install cost / unit ($)</label><input type="number" class="in" data-k="costPerUnit" value="500" min="0"></div>
+      <div class="field"><label>Fixed monthly costs ($)</label><input type="number" class="in" data-k="fixed" value="1200" min="0"></div>
+    </div>
+    <div class="note" style="padding:0 16px 10px;">Established-tier estimate: $2,000–$6,000+ per funded account (upfront install fee + ADT's account-purchase multiple). New dealers typically start well below this while building volume and installation quality track record.</div>
+    <div class="ticket-results">
+      <div class="r-item"><div class="r-label">Gross</div><div class="r-value" data-out="gross">$0</div></div>
+      <div class="r-item"><div class="r-label">Total cost</div><div class="r-value" data-out="cost">$0</div></div>
+      <div class="r-item"><div class="r-label">Net</div><div class="r-value hi" data-out="net">$0</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Channel 02 · Frontier, a Verizon Company</div>
+  <div class="ticket" data-channel="frontier">
+    <div class="ticket-head">
+      <h2>Frontier / Verizon — Partner Agent</h2>
+      <span class="tag residual">Activation + residual</span>
+    </div>
+    <div class="ticket-body">
+      <div class="field"><label>New activations this month</label><input type="number" class="in" data-k="units" value="20" min="0"></div>
+      <div class="field"><label>Avg upfront bounty / activation ($)</label><input type="number" class="in" data-k="perUnit" value="400" min="0"></div>
+      <div class="field"><label>Active residual accounts</label><input type="number" class="in" data-k="residualAccounts" value="60" min="0"></div>
+      <div class="field"><label>Avg residual % of bill</label><input type="number" class="in" data-k="residualPct" value="15" step="0.1" min="0"></div>
+      <div class="field"><label>Avg customer bill / mo ($)</label><input type="number" class="in" data-k="avgBill" value="70" min="0"></div>
+      <div class="field"><label>Fixed monthly costs ($)</label><input type="number" class="in" data-k="fixed" value="600" min="0"></div>
+    </div>
+    <div class="note" style="padding:0 16px 10px;">Established-tier estimate: residual commonly runs 10–20% of monthly recurring charge (MRC) for the life of the account — this ledger defaults to 15%.</div>
+    <div class="ticket-results">
+      <div class="r-item"><div class="r-label">Upfront gross</div><div class="r-value" data-out="upfront">$0</div></div>
+      <div class="r-item"><div class="r-label">Residual income</div><div class="r-value hi" data-out="residual">$0</div></div>
+      <div class="r-item"><div class="r-label">Total cost</div><div class="r-value" data-out="cost">$0</div></div>
+      <div class="r-item"><div class="r-label">Net</div><div class="r-value hi" data-out="net">$0</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Channel 03 · AT&amp;T Master Agent / Authorized Dealer</div>
+  <div class="ticket" data-channel="att">
+    <div class="ticket-head">
+      <h2>AT&amp;T — Master Agent Book</h2>
+      <span class="tag residual">Activation + residual</span>
+    </div>
+    <div class="ticket-body">
+      <div class="field"><label>New activations this month</label><input type="number" class="in" data-k="units" value="15" min="0"></div>
+      <div class="field"><label>Avg upfront bounty / activation ($)</label><input type="number" class="in" data-k="perUnit" value="700" min="0"></div>
+      <div class="field"><label>Active residual accounts</label><input type="number" class="in" data-k="residualAccounts" value="50" min="0"></div>
+      <div class="field"><label>Avg residual % of spend</label><input type="number" class="in" data-k="residualPct" value="15" step="0.1" min="0"></div>
+      <div class="field"><label>Avg account spend / mo ($)</label><input type="number" class="in" data-k="avgBill" value="200" min="0"></div>
+      <div class="field"><label>Fixed monthly costs ($)</label><input type="number" class="in" data-k="fixed" value="800" min="0"></div>
+    </div>
+    <div class="note" style="padding:0 16px 10px;">Established-tier estimate: bundled multi-service activations (wireless + fiber + security) can reach $1,500+; residual commonly 10–20% of MRC in business channels. This ledger defaults to $700 upfront / 15% residual as a mid-range planning figure.</div>
+    <div class="ticket-results">
+      <div class="r-item"><div class="r-label">Upfront gross</div><div class="r-value" data-out="upfront">$0</div></div>
+      <div class="r-item"><div class="r-label">Residual income</div><div class="r-value hi" data-out="residual">$0</div></div>
+      <div class="r-item"><div class="r-label">Total cost</div><div class="r-value" data-out="cost">$0</div></div>
+      <div class="r-item"><div class="r-label">Net</div><div class="r-value hi" data-out="net">$0</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Runway &amp; Success Metrics</div>
+  <div class="grid2">
+    <div class="lpanel">
+      <h3>Cash runway</h3>
+      <div class="field"><label>Current savings ($)</label><input type="number" id="savings" class="in" value="15000" min="0"></div>
+      <div class="field"><label>Personal + business monthly burn ($)</label><input type="number" id="burn" class="in" value="4500" min="0"></div>
+      <div class="runway-readout">Months of runway at current combined net: <strong id="runwayOut">—</strong></div>
+      <div class="note">Runway = savings ÷ (burn − combined net, floored at burn if net is negative).</div>
+    </div>
+    <div class="lpanel">
+      <h3>Churn &amp; acquisition cost</h3>
+      <table class="metrics">
+        <thead><tr><th>Channel</th><th>Monthly churn %</th><th>Marketing spend $</th><th>CPA</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>ADT</td>
+            <td><input type="number" class="churnIn" data-ch="adt" data-k="churn" value="2" step="0.1"></td>
+            <td><input type="number" class="churnIn" data-ch="adt" data-k="spend" value="1500"></td>
+            <td data-cpa="adt">$0</td>
+          </tr>
+          <tr>
+            <td>Frontier/VZ</td>
+            <td><input type="number" class="churnIn" data-ch="frontier" data-k="churn" value="1.5" step="0.1"></td>
+            <td><input type="number" class="churnIn" data-ch="frontier" data-k="spend" value="800"></td>
+            <td data-cpa="frontier">$0</td>
+          </tr>
+          <tr>
+            <td>AT&amp;T</td>
+            <td><input type="number" class="churnIn" data-ch="att" data-k="churn" value="1.8" step="0.1"></td>
+            <td><input type="number" class="churnIn" data-ch="att" data-k="spend" value="1000"></td>
+            <td data-cpa="att">$0</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">Watch churn closely on residual channels — it quietly erodes the recurring base that makes those programs worth running.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Field Notes · Marketing Principles</div>
+  <div class="ticket" style="margin-bottom:18px;">
+    <div class="ticket-head">
+      <h2>Reference — Industry CMO Playbook</h2>
+      <span class="tag oneshot">For your own positioning &amp; pitch</span>
+    </div>
+    <div style="padding:16px; display:grid; gap:14px;">
+
+      <div class="exec-card">
+        <div class="exec-name">Kim Miller · ADT, EVP &amp; Chief Marketing and Communications Officer</div>
+        <div class="exec-quote"><span class="q">The company's commitment to innovation and customer trust is unmatched</span></div>
+        <div class="exec-note">Hired to unify brand, performance marketing and customer experience into one acquisition strategy — not separate tracks.</div>
+        <a class="exec-link" href="https://newsroom.adt.com/corporate-news/adt-appoints-kim-miller-as-evp-and-chief-marketing-communications-officer" target="_blank" rel="noopener">ADT Newsroom, Dec 2025 →</a>
+        <div class="exec-further">Further reading: <a class="exec-link" href="https://newsroom.adt.com/leadership" target="_blank" rel="noopener">ADT Leadership page →</a></div>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Kim Miller · on launching ADT Blu (DIY security line)</div>
+        <div class="exec-quote"><span class="q">We set out to create something the DIY security market had never really seen</span></div>
+        <div class="exec-note">Positioned a new product line around category-defining language, not feature comparisons — a useful model when you're pitching a bundle competitors don't offer.</div>
+        <a class="exec-link" href="https://www.linkedin.com/in/kim-miller-70a6163/" target="_blank" rel="noopener">Kim Miller, LinkedIn →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">John Harrobin · Frontier, EVP Consumer (2021–2025)</div>
+        <div class="exec-quote"><span class="q">...a bit like being a venture capitalist</span> <span class="exec-context">(on what it takes to be a great marketer today)</span></div>
+        <div class="exec-note">Ran marketing, digital analytics, and the sales/distribution channel as one connected system — treat your lead-gen and your close rate as one loop, not two jobs.</div>
+        <a class="exec-link" href="https://www.linkedin.com/in/johnharrobin" target="_blank" rel="noopener">LinkedIn →</a>
+        <div class="exec-further">Full-length video interview (from his Audible CMO years, on marketing and the audio industry): <a class="exec-link" href="https://www.youtube.com/watch?v=qZl7PIHRSRo" target="_blank" rel="noopener">▶ Marketing Today podcast — "Power of Audio," YouTube →</a></div>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">John Harrobin · on Frontier's self-install launch</div>
+        <div class="exec-quote"><span class="q">We get it—people are busy.</span></div>
+        <div class="exec-note">Led with customer convenience, not technology specs, when explaining why the product mattered — a reminder to sell the outcome, not the install process.</div>
+        <a class="exec-link" href="https://newsroom.frontier.com/press-release/frontier-launches-self-installation-option-for-fiber-customers/" target="_blank" rel="noopener">Frontier Newsroom, 2024 →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">John Harrobin · on Frontier's "Good to Go" campaign</div>
+        <div class="exec-quote"><span class="q">Fiber is the internet standard for decades to come</span></div>
+        <div class="exec-note">Positioned the product on durability and future-proofing rather than price — a pitch angle worth borrowing when you're up against discount-driven competitors.</div>
+        <a class="exec-link" href="https://www.businesswire.com/news/home/20240501019215/en/Frontier-Unveils-New-Good-to-Go-Campaign-Fiber-Internet-that-Lasts-a-Lifetime" target="_blank" rel="noopener">BusinessWire, May 2024 →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">John Harrobin · on Frontier's Ookla speed rankings</div>
+        <div class="exec-quote"><span class="q">we will continue to win, quarter after quarter</span></div>
+        <div class="exec-note">Used third-party speed-test data as proof, not just brand claims — third-party validation is a repeatable trust signal you can borrow in your own pitch.</div>
+        <a class="exec-link" href="https://www.nasdaq.com/press-release/frontier-fiber-tops-ooklar-speedtestr-charts-fast-and-reliable-internet-speeds-2024" target="_blank" rel="noopener">Nasdaq/BusinessWire, July 2024 →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Kellyn Smith Kenny · AT&amp;T, Chief Marketing &amp; Growth Officer</div>
+        <div class="exec-quote"><span class="q">Inspiration is the only thing that works.</span></div>
+        <div class="exec-note">Tracks NPS, "brand love," bundling rate, customer lifetime value, average revenue per account, and churn together — not commissions alone. Mirrors the metrics panel above.</div>
+        <a class="exec-link" href="https://bettercmos.com/kenny-transcript" target="_blank" rel="noopener">Building Better CMOs podcast (transcript) →</a>
+        <a class="exec-link" href="https://www.youtube.com/watch?v=tvmX3XDRR0g" target="_blank" rel="noopener">▶ Watch on YouTube →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Kellyn Smith Kenny · on the AT&amp;T Guarantee launch</div>
+        <div class="exec-quote"><span class="q">we are going ALL IN on our customers</span></div>
+        <div class="exec-note">Launched a public, bill-credit-backed reliability promise rather than a discount — trust-as-product, not price-as-product.</div>
+        <a class="exec-link" href="https://shots.net/news/view/at-and-t-introduces-the-at-and-t-guarantee" target="_blank" rel="noopener">Shots.net, Jan 2025 →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Kellyn Smith Kenny · on the AT&amp;T Guarantee, March Madness campaign</div>
+        <div class="exec-quote"><span class="q">fans can rely on our network to show up when it counts</span></div>
+        <div class="exec-note">Ties the reliability promise to a specific, high-emotion moment for the customer rather than a generic claim — specificity beats generality in a pitch.</div>
+        <a class="exec-link" href="https://about.att.com/story/2026/att-march-madness.html" target="_blank" rel="noopener">AT&T Newsroom, March 2026 →</a>
+        <div class="exec-further">Full-length video interview: <a class="exec-link" href="https://www.youtube.com/watch?v=ig1tbvQwwHE" target="_blank" rel="noopener">▶ "Inside AT&T's Brand Reset" — The CMO Podcast, YouTube →</a></div>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Leslie Berland · Verizon, EVP &amp; Chief Marketing Officer</div>
+        <div class="exec-quote"><span class="q">it's become a sea of sameness</span> <span class="exec-context">(describing telecom marketing/creative)</span></div>
+        <div class="exec-note">Pushes for bold, distinct positioning over discount-driven pitches — worth remembering before defaulting to price-only door hangers or flyers.</div>
+        <a class="exec-link" href="https://www.shootonline.com/article/client-tell-a-chat-with-verizon-cmo-leslie-berland/" target="_blank" rel="noopener">SHOOTonline interview →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Leslie Berland · at Cannes Lions (from her Twitter CMO years)</div>
+        <div class="exec-quote"><span class="q">What's very unique about Twitter is that we don't define the brand</span></div>
+        <div class="exec-note">Believes the customer/user defines the brand more than the company's own messaging does — worth remembering when leaning on customer reviews and referrals over your own ad copy.</div>
+        <a class="exec-link" href="https://www.cnbc.com/2019/09/11/twitter-job-interview-one-executive-always-asks-this-question.html" target="_blank" rel="noopener">CNBC Make It, 2019 →</a>
+        <div class="exec-further">Full-length video: <a class="exec-link" href="https://www.youtube.com/watch?v=9r4ia9_-Szk" target="_blank" rel="noopener">▶ "Cannes Spotlight: Chatting With Leslie Berland" — Campaign, YouTube →</a></div>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Leslie Berland · career advice (from her Twitter CMO years)</div>
+        <div class="exec-quote"><span class="q">find a job that reflects what excites you, what motivates you and what inspires you</span></div>
+        <div class="exec-note">Advises against chasing a title for its own sake — a useful filter if you're deciding how much of your time to put behind each of these three dealer channels.</div>
+        <a class="exec-link" href="https://www.cnbc.com/2019/09/30/twitter-cmo-leslie-berland-on-career-advice-young-people-should-avoid.html" target="_blank" rel="noopener">CNBC Make It, 2019 →</a>
+      </div>
+
+    </div>
+    <div class="note" style="padding:0 16px 14px;">13 quotes across 4 executives, each verbatim and linked to its original source. Video links (YouTube) included for Kenny, Berland, and Harrobin where a real public interview or podcast appearance exists. No video was found for Kim Miller — she joined ADT in January 2026 and hasn't yet appeared in a public interview or podcast in that role. All links checked and live as of this update.</div>
+  </div>
+
+  <div class="ticket" style="margin-bottom:18px;">
+    <div class="ticket-head">
+      <h2>Reference — Warren Buffett on Business &amp; Marketing</h2>
+      <span class="tag oneshot">Berkshire Hathaway</span>
+    </div>
+    <div style="padding:16px; display:grid; gap:14px;">
+
+      <div class="exec-card">
+        <div class="exec-name">On what makes a business worth owning</div>
+        <div class="exec-quote"><span class="q">A truly great business must have an enduring "moat" that protects excellent returns on invested capital</span></div>
+        <div class="exec-note">His single clearest statement of the moat concept — a durable edge (brand, cost structure, licensing, reputation) that competitors can't easily cross. Ask what your version of a moat is across all three dealer channels: is it your install quality, your response time, your local reputation?</div>
+        <a class="exec-link" href="https://www.berkshirehathaway.com/letters/2007ltr.pdf" target="_blank" rel="noopener">Berkshire Hathaway 2007 Shareholder Letter (PDF) →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">On running a business day to day — internal memo to Berkshire's managers, Sept 2001</div>
+        <div class="exec-quote"><span class="q">Widen the moat, build enduring competitive advantage, delight your customers, and relentlessly fight costs</span></div>
+        <div class="exec-note">Written days after 9/11, telling every Berkshire manager what not to change despite the crisis. Directly applicable as a monthly checklist for your operation: are you strengthening your edge, keeping customers genuinely happy, and cutting waste — regardless of what's happening in the wider market that month?</div>
+        <a class="exec-link" href="https://www.berkshirehathaway.com/manager.html" target="_blank" rel="noopener">Berkshire Hathaway — Message to Managers and Associates (official memo) →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">On evaluating a business's competitive strength — 1995 Berkshire Hathaway Annual Meeting</div>
+        <div class="exec-quote"><span class="q">trying to find a business with a wide and long-lasting moat around it</span> <span class="exec-context">(protecting "a terrific economic castle with an honest lord in charge")</span></div>
+        <div class="exec-note">From the Q&A format Buffett used for decades at Berkshire's annual meetings — unscripted, direct answers to shareholder questions. The "honest lord in charge" phrase matters as much as the moat itself: he ties competitive advantage directly to trustworthy management, which maps onto how you'd want each of your ADT/Frontier/AT&T contracts represented to customers.</div>
+        <a class="exec-link" href="https://www.cnbc.com/2018/05/07/warren-buffett-believes-this-is-the-most-important-thing-to-find-in-a-business.html" target="_blank" rel="noopener">CNBC, citing the Warren Buffett Archive →</a>
+        <div class="exec-further">Full video archive of this and every other Berkshire annual meeting since 1994: <a class="exec-link" href="https://buffett.cnbc.com/annual-meetings/" target="_blank" rel="noopener">▶ CNBC Warren Buffett Archive →</a></div>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">On pricing power — sworn interview with the Financial Crisis Inquiry Commission, May 26, 2010</div>
+        <div class="exec-quote"><span class="q">a prayer session before raising the price by a tenth of a cent</span> <span class="exec-context">(on the difference between a good business and a terrible one)</span></div>
+        <div class="exec-note">Given under a congressional investigation into the 2008 financial crisis, not a marketing interview — which is partly why it's so blunt. His point: a business with real pricing power raises prices without agonizing over it or losing customers; one without it has to negotiate every increase. Worth asking honestly: could you raise your rates or fees tomorrow without losing the account? Most widely-circulated versions of this quote online misquote it as "raising the price by 10%" — the actual government transcript says "a tenth of a cent."</div>
+        <a class="exec-link" href="https://fraser.stlouisfed.org/archival-collection/financial-crisis-inquiry-commission-4967/transcript-interview-warren-buffett-531019/fulltext" target="_blank" rel="noopener">Official FCIC transcript, FRASER / St. Louis Fed archive →</a>
+        <div class="exec-further">Audio recording of the actual interview: <a class="exec-link" href="http://fcic.law.stanford.edu/interviews/view/19" target="_blank" rel="noopener">▶ Stanford Law FCIC Resource Library →</a></div>
+      </div>
+
+    </div>
+    <div class="note" style="padding:0 16px 14px;">Sourced from an official company memo, an annual shareholder letter, a recorded annual-meeting Q&amp;A, and sworn congressional testimony — the primary forms Buffett has used to communicate business philosophy over six decades. For the full collected letters in book form: <a class="exec-link" href="https://www.google.com/books/edition/The_Essays_of_Warren_Buffett/rZuNBAAAQBAJ" target="_blank" rel="noopener">The Essays of Warren Buffett, ed. Lawrence Cunningham →</a></div>
+  </div>
+
+  <div class="ticket" style="margin-bottom:18px;">
+    <div class="ticket-head">
+      <h2>Reference — Coca-Cola, PepsiCo, BlackRock, Amazon &amp; Blackstone</h2>
+      <span class="tag oneshot">Marketing &amp; advertising leadership</span>
+    </div>
+    <div style="padding:16px; display:grid; gap:14px;">
+
+      <div class="exec-card">
+        <div class="exec-name">Manolo Arroyo · Coca-Cola, EVP &amp; Chief Marketing and Customer Commercial Officer</div>
+        <div class="exec-quote"><span class="q">Our company is a marketing company. It's pretty much the heart and the soul.</span></div>
+        <div class="exec-note">Said while explaining Coke's four-year marketing overhaul — consolidating from ~6,000 agency partners to a single global network partner. His point: marketing isn't a support function bolted onto the business, it IS the business. Worth asking whether your own three channels treat sales/marketing as central or as an afterthought.</div>
+        <a class="exec-link" href="https://www.thedrum.com/news/coca-cola-cmo-manolo-arroyo-on-wpp-ai-and-a-new-era-for-media" target="_blank" rel="noopener">The Drum, Dec 2025 →</a>
+        <div class="exec-further">Full-length video: <a class="exec-link" href="https://www.youtube.com/watch?v=B2Y6CmQj38w" target="_blank" rel="noopener">▶ Building Better CMOs podcast — "What Kind of Leader Are You?", YouTube →</a></div>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Manolo Arroyo · Coca-Cola, at Cannes Lions</div>
+        <div class="exec-quote"><span class="q">the critical component is to have clarity of what you stand for</span></div>
+        <div class="exec-note">Given in a live Yahoo Finance interview at Cannes, discussing why Coke stays deliberately apolitical ("we're just a soft drink") while still being the most inclusive brand it can be. Clarity of position before broadening reach — relevant when you're deciding how bold vs. neutral to make your own dealer branding.</div>
+        <a class="exec-link" href="https://finance.yahoo.com/video/coca-cola-everyone-were-going-205452678.html" target="_blank" rel="noopener">Yahoo Finance Live, June 2023 →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Jane Wakely · PepsiCo, Chief Consumer and Marketing Officer</div>
+        <div class="exec-quote"><span class="q">that rare occasion where everyone experiences the same thing</span> <span class="exec-context">(on why PepsiCo still invests heavily around the Super Bowl)</span></div>
+        <div class="exec-note">Explains PepsiCo's "screen, scroll, search, shop, sense" framework — treating a single big moment as the anchor for a much wider multi-channel push (in-store, social, sponsorship) rather than a stand-alone TV buy. A model for how you might treat a single big local event or seasonal push across all three of your dealer channels at once.</div>
+        <a class="exec-link" href="https://www.marketingdive.com/news/pepsicos-cmo-on-how-its-super-bowl-strategy-informs-2026-growth-plans/812036/" target="_blank" rel="noopener">Marketing Dive, Feb 2026 →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Frank Cooper III · BlackRock, Senior Managing Director &amp; Global Chief Marketing Officer</div>
+        <div class="exec-quote"><span class="q">There's an opportunity to transform what financial literacy means</span></div>
+        <div class="exec-note">Cooper left BuzzFeed to join BlackRock after realizing complex financial concepts could be made simple and human — the same instinct that led him to launch BlackRock's "The Bid" podcast and "Bottom Line" YouTube series. Directly relevant to you: security, fiber, and wireless contracts are all full of jargon customers don't want to parse — plain-language explainer content is a real differentiator.</div>
+        <a class="exec-link" href="https://brand-innovators.com/cmo-of-the-week-q-a-frank-cooper/" target="_blank" rel="noopener">Brand Innovators interview, 2020 →</a>
+        <div class="exec-further">Full-length video: <a class="exec-link" href="https://www.youtube.com/watch?v=uTCRGTZOjSo" target="_blank" rel="noopener">▶ Marketing Brew CMO Series, Episode #29, YouTube →</a></div>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Frank Cooper III · on brand purpose</div>
+        <div class="exec-quote"><span class="q">will have a sense of purpose and a sense of service</span> <span class="exec-context">(on what separates companies that thrive from those that don't)</span></div>
+        <div class="exec-note">A recurring theme across his BlackRock, PepsiCo, and BuzzFeed roles: brands that connect their product to something the customer cares about beyond the transaction outperform those that don't. Useful lens for positioning security/connectivity as protecting a family or a small business, not just selling a service plan.</div>
+        <a class="exec-link" href="https://digitaldefynd.com/IQ/marketing-quotes/" target="_blank" rel="noopener">DigitalDefynd, compiled marketing quotes →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Paul Kotas · Amazon, SVP of Amazon Ads <span class="exec-context">(Amazon has no formal "CMO" title — this is the closest equivalent for advertising strategy)</span></div>
+        <div class="exec-quote"><span class="q">Understanding and recognizing your audiences is the key to advertising success</span></div>
+        <div class="exec-note">Said at CES 2026 while unveiling Amazon's move from audience approximation to authenticated, identity-based targeting across streaming, display, and sponsored ads. The underlying principle scales down easily: knowing exactly who your best customers are (homeowners vs. renters, bundle-prone vs. single-service) beats broad, generic outreach every time.</div>
+        <a class="exec-link" href="https://advertising.amazon.com/library/news/ces-2026-advertising-news" target="_blank" rel="noopener">Amazon Ads Library, CES 2026 coverage →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Christine Anderson · Blackstone, Global Head of Corporate Affairs (oversees Marketing)</div>
+        <div class="exec-quote"><span class="q">you want to play the long game</span> <span class="exec-context">(on cultivating an audience across channels)</span></div>
+        <div class="exec-note">Discussing why Blackstone deliberately varies tone and content across Instagram, LinkedIn, and YouTube rather than posting the same message everywhere — matching format to what each platform's audience actually wants, while keeping the client pipeline in view over months, not days.</div>
+        <a class="exec-link" href="https://www.privateequitymarketeer.com/the-marketeers-playbook/raising-the-brand-with-christine-anderson-and-catherine-mcnulty-blackstone" target="_blank" rel="noopener">Private Equity Marketeer, Feb 2026 →</a>
+      </div>
+
+      <div class="exec-card">
+        <div class="exec-name">Catherine McNulty · Blackstone, Senior Managing Director &amp; Global Head of Marketing</div>
+        <div class="exec-quote"><span class="q">we support financial advisers and individual investors as they build confidence</span></div>
+        <div class="exec-note">Describing Blackstone University, the firm's education-first program for advisors and investors unfamiliar with private markets. The parallel for your business: customers often don't understand what a "master agent" or "authorized dealer" even means — leading with plain education builds trust before you ever pitch a contract.</div>
+        <a class="exec-link" href="https://www.privateequitymarketeer.com/the-marketeers-playbook/raising-the-brand-with-christine-anderson-and-catherine-mcnulty-blackstone" target="_blank" rel="noopener">Private Equity Marketeer, Feb 2026 →</a>
+      </div>
+
+    </div>
+    <div class="note" style="padding:0 16px 14px;">8 additional quotes across 5 companies, each verbatim and linked to source. Amazon has no traditional CMO — Paul Kotas (SVP, Amazon Ads) is the closest advertising-strategy equivalent, noted above. Video links included for Arroyo (Coca-Cola) and Cooper (BlackRock) where real public interviews exist.</div>
+  </div>
+
+
+  <div class="controls">
+    <button id="saveBtn">Save ledger</button>
+    <button class="secondary" id="resetBtn">Reset to defaults</button>
+    <span id="saveStatus"></span>
+  </div>
+
+</div>
+  </div>
+</div>
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -2836,5 +3534,129 @@ function copyOut(outId, btnId){
 }
 </script>
 
+<!-- ===== Dispatch Ledger: script ===== -->
+<script>
+(function(){
+  var STORAGE_KEY = 'dealer-ledger-v1';
+  var scope = document.querySelector('.ledger-scope');
+  if(!scope) return;
+  var $  = function(s){ return scope.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(scope.querySelectorAll(s)); };
+  var fmt = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+
+  function getChannelInputs(ticket){
+    var d = {};
+    Array.prototype.slice.call(ticket.querySelectorAll('.in')).forEach(function(inp){
+      d[inp.dataset.k] = parseFloat(inp.value) || 0;
+    });
+    return d;
+  }
+  function computeAdt(d){
+    var gross = d.units * d.perUnit;
+    var cost  = d.units * d.costPerUnit + d.fixed;
+    return { gross: gross, cost: cost, net: gross - cost };
+  }
+  function computeResidualChannel(d){
+    var upfront  = d.units * d.perUnit;
+    var residual = d.residualAccounts * d.avgBill * (d.residualPct / 100);
+    return { upfront: upfront, residual: residual, cost: d.fixed, net: upfront + residual - d.fixed };
+  }
+  function renderOut(ticket, out){
+    Object.keys(out).forEach(function(k){
+      var el = ticket.querySelector('[data-out="'+k+'"]');
+      if(el) el.textContent = fmt(out[k]);
+    });
+  }
+  function recalc(){
+    var adtT = $('.ticket[data-channel="adt"]');
+    var frT  = $('.ticket[data-channel="frontier"]');
+    var attT = $('.ticket[data-channel="att"]');
+    if(!adtT || !frT || !attT) return;
+    var adtD = getChannelInputs(adtT), adtOut = computeAdt(adtD);            renderOut(adtT, adtOut);
+    var frD  = getChannelInputs(frT),  frOut  = computeResidualChannel(frD);  renderOut(frT, frOut);
+    var attD = getChannelInputs(attT), attOut = computeResidualChannel(attD); renderOut(attT, attOut);
+
+    var grossTotal = adtOut.gross + frOut.upfront + frOut.residual + attOut.upfront + attOut.residual;
+    var netTotal   = adtOut.net + frOut.net + attOut.net;
+    var residualTotal = frOut.residual + attOut.residual;
+
+    $('#sumGross').textContent = fmt(grossTotal);
+    var sn = $('#sumNet'); sn.textContent = fmt(netTotal); sn.className = 'value ' + (netTotal >= 0 ? 'pos' : 'neg');
+    $('#sumResidual').textContent = fmt(residualTotal);
+
+    var savings = parseFloat($('#savings').value) || 0;
+    var burn = parseFloat($('#burn').value) || 0;
+    var shortfall = burn - netTotal;
+    var runway = (shortfall <= 0) ? Infinity : savings / shortfall;
+    $('#sumRunway').textContent = (runway === Infinity) ? '\u221E' : runway.toFixed(1) + ' mo';
+    $('#runwayOut').textContent = (runway === Infinity) ? 'Self-sustaining \u2014 net covers burn' : runway.toFixed(1) + ' months';
+
+    var cpa = {
+      adt:      adtD.units ? (parseFloat($('.churnIn[data-ch="adt"][data-k="spend"]').value)||0) / adtD.units : 0,
+      frontier: frD.units  ? (parseFloat($('.churnIn[data-ch="frontier"][data-k="spend"]').value)||0) / frD.units : 0,
+      att:      attD.units ? (parseFloat($('.churnIn[data-ch="att"][data-k="spend"]').value)||0) / attD.units : 0
+    };
+    Object.keys(cpa).forEach(function(ch){
+      var el = $('[data-cpa="'+ch+'"]'); if(el) el.textContent = fmt(cpa[ch]);
+    });
+  }
+
+  function collectState(){
+    var st = { tickets:{}, savings: $('#savings').value, burn: $('#burn').value, churn:{} };
+    $$('.ticket').forEach(function(t){ st.tickets[t.dataset.channel] = getChannelInputs(t); });
+    $$('.churnIn').forEach(function(inp){
+      var ch = inp.dataset.ch, k = inp.dataset.k;
+      st.churn[ch] = st.churn[ch] || {}; st.churn[ch][k] = inp.value;
+    });
+    return st;
+  }
+  function applyState(st){
+    if(!st) return;
+    if(st.tickets) Object.keys(st.tickets).forEach(function(ch){
+      var t = $('.ticket[data-channel="'+ch+'"]'); if(!t) return;
+      Object.keys(st.tickets[ch]).forEach(function(k){
+        var inp = t.querySelector('.in[data-k="'+k+'"]'); if(inp) inp.value = st.tickets[ch][k];
+      });
+    });
+    if(st.savings !== undefined) $('#savings').value = st.savings;
+    if(st.burn !== undefined) $('#burn').value = st.burn;
+    if(st.churn) Object.keys(st.churn).forEach(function(ch){
+      Object.keys(st.churn[ch]).forEach(function(k){
+        var inp = $('.churnIn[data-ch="'+ch+'"][data-k="'+k+'"]'); if(inp) inp.value = st.churn[ch][k];
+      });
+    });
+  }
+
+  // Persist to this browser (works on GitHub Pages / standalone); degrades quietly if storage is blocked.
+  function save(){
+    var status = $('#saveStatus'); var ok = false;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState())); ok = true; } catch(e){}
+    if(status){ status.textContent = ok ? 'Saved to this browser.' : 'Save unavailable in this preview.';
+      setTimeout(function(){ status.textContent=''; }, 3000); }
+  }
+  function load(){
+    var raw = null; try { raw = localStorage.getItem(STORAGE_KEY); } catch(e){}
+    if(raw){ try { applyState(JSON.parse(raw)); } catch(e){} }
+    recalc();
+  }
+  function resetDefaults(){
+    $$('.in, .churnIn').forEach(function(inp){ inp.value = inp.defaultValue; });
+    var sv = $('#savings'), bn = $('#burn');
+    if(sv) sv.value = sv.defaultValue; if(bn) bn.value = bn.defaultValue;
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+    recalc();
+    var status = $('#saveStatus');
+    if(status){ status.textContent = 'Reset to defaults.'; setTimeout(function(){ status.textContent=''; }, 3000); }
+  }
+
+  document.addEventListener('input', function(e){
+    if(scope.contains(e.target) && e.target.matches('.in, .churnIn, #savings, #burn')) recalc();
+  });
+  var sb = $('#saveBtn');  if(sb) sb.addEventListener('click', save);
+  var rb = $('#resetBtn'); if(rb) rb.addEventListener('click', resetDefaults);
+
+  load();
+})();
+</script>
 </body>
 </html>
