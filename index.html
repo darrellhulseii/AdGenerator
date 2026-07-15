@@ -2706,20 +2706,20 @@ document.querySelectorAll('.tabbtn').forEach(btn=>{
 
 const angles = {
   fiber:{
-    hook:"Tired of buffering, dropped calls, or internet that slows down every evening?",
-    body:"Fast, reliable fiber internet is available for homes and small businesses in {city} — built for streaming, gaming, video calls, and everything in between."
+    hook:"Buffering at 8pm? Video calls freezing the moment everyone gets home?",
+    body:"Fast, reliable fiber internet is reaching more {city} homes every month \u2014 built for streaming, gaming, video calls, and a whole house of devices running at once."
   },
   bundle:{
-    hook:"One call. Internet, Wi-Fi, and home security — handled.",
-    body:"Homeowners in {city} are simplifying their bills by bundling high-speed internet with smart home security and monitoring."
+    hook:"One call: fast internet, whole-home Wi-Fi, and 24/7 home security \u2014 handled together.",
+    body:"More {city} homeowners are bundling high-speed internet with smart home security and 24/7 monitoring \u2014 fewer bills, one local team, the whole setup handled for you."
   },
   switch:{
-    hook:"Still paying for internet that doesn't keep up?",
-    body:"See what's available at your {city} address — no long-term contract required, and switching takes less time than you'd think."
+    hook:"Still paying more every year for internet that keeps falling behind?",
+    body:"See exactly what's available at your {city} address in about two minutes \u2014 often faster speeds, no long-term contract, and a simpler switch than you'd expect."
   },
   streaming:{
-    hook:"Zoom calls freezing? Stream buffering at the worst moment?",
-    body:"Whether you're working from home or running a household of streamers and gamers, {city} residents can get speeds built for it."
+    hook:"Work calls dropping? Movie night stuck on the loading spinner?",
+    body:"Back-to-back video meetings or a house full of streamers and gamers \u2014 {city} homes can get low-lag speeds built for it, with no more taking turns with the bandwidth."
   }
 };
 
@@ -2731,10 +2731,10 @@ const hashtagSets = {
 };
 
 const keywordSets = {
-  fiber:["fiber internet [city]","high speed internet near me","best internet provider [city]","gigabit internet [city]"],
-  bundle:["internet and security bundle","home security and internet [city]","bundle services [city]"],
-  switch:["switch internet provider","cancel and switch internet [city]","no contract internet [city]"],
-  streaming:["fast internet for streaming","work from home internet [city]","internet for gaming [city]"]
+  fiber:["fiber internet [city]","fiber optic internet [city]","high-speed internet [city]","best internet provider [city]","internet providers near me","[city] internet installation"],
+  bundle:["internet and home security bundle [city]","home security and internet [city]","smart home security [city]","home security systems near me","bundle internet and security [city]","[city] home internet and security"],
+  switch:["switch internet provider [city]","no-contract internet [city]","best internet deals [city]","compare internet providers [city]","cheap internet [city]","better internet [city]"],
+  streaming:["best internet for streaming [city]","internet for working from home [city]","internet for gaming [city]","fast internet near me","reliable home internet [city]","low-lag internet [city]"]
 };
 
 function cityTag(city){ return "#"+city.replace(/\s+/g,''); }
@@ -3532,6 +3532,138 @@ function copyOut(outId, btnId){
     setTimeout(()=>{btn.textContent = old;}, 1500);
   });
 }
+</script>
+
+<!-- ===== Universal SEO + language layer ===== -->
+<script>
+/* ===== Universal SEO + language layer: adds targeted keywords + meta to every generated ad ===== */
+(function(){
+  function _val(id){ var el = document.getElementById(id); return el ? el.value : ''; }
+  function _cityToken(c){ return (c && c.trim()) ? c.trim() : ''; }
+  function _dedupe(arr){
+    var seen = {}, out = [];
+    arr.forEach(function(x){ var k = x.toLowerCase(); if(!seen[k]){ seen[k]=1; out.push(x); } });
+    return out;
+  }
+
+  function internetKeywords(service, city){
+    var base = (typeof keywordSets !== 'undefined' && keywordSets[service])
+      ? keywordSets[service].slice()
+      : ['high-speed internet [city]','internet providers near me','best internet provider [city]'];
+    var loc = _cityToken(city);
+    return _dedupe(base.map(function(k){
+      return loc ? k.replace(/\[city\]/g, loc)
+                 : k.replace(/\s*\[city\]/g, ' near me').replace(/\[city\]/g, 'near me');
+    }));
+  }
+  function securityKeywords(city){
+    var loc = _cityToken(city) || 'near me';
+    return _dedupe([
+      'home security ' + loc,
+      'home security systems ' + loc,
+      'security system installation ' + loc,
+      'home security near me',
+      'security cameras ' + loc,
+      '24/7 monitored home security ' + loc,
+      'home alarm system ' + loc
+    ]);
+  }
+
+  function metaFor(ctx, service, city, biz){
+    var loc = _cityToken(city) || 'your area';
+    var b = (biz && biz.trim() && biz !== 'Your Business Name') ? biz.trim() : 'Complete Home Today';
+    if(ctx === 'security'){
+      return {
+        title: loc + ' Home Security | Custom-Fit Systems | ' + b,
+        desc: 'Free, no-obligation home security assessment for ' + loc + ' homes \u2014 a system sized to fit your family, professional install, and 24/7 monitoring. Book today.'
+      };
+    }
+    var svcWord = { fiber:'Fiber & High-Speed Internet', bundle:'Internet & Home Security',
+                    'switch':'High-Speed Internet', streaming:'Fast Home Internet' }[service] || 'High-Speed Internet';
+    return {
+      title: svcWord + ' in ' + loc + ' | ' + b,
+      desc: 'See what fast, reliable internet is available at your ' + loc + ' address in about two minutes. Local team, options compared, install handled \u2014 no long-term contract. Call today.'
+    };
+  }
+
+  function seoAppendix(cfg){
+    var kws = (cfg.ctx === 'security') ? securityKeywords(cfg.city) : internetKeywords(cfg.service, cfg.city);
+    var meta = metaFor(cfg.ctx, cfg.service, cfg.city, cfg.biz);
+    var loc = _cityToken(cfg.city);
+    var L = ['--- SEO & keywords ---'];
+    if(cfg.kind === 'offline'){
+      L.push('Search terms customers use to find this \u2014 make sure your website + Google Business Profile rank for them:');
+      L.push('- ' + kws.join('\n- '));
+      L.push('SEO tip: put a short, memorable URL or QR code on the piece that lands on a ' + (loc || 'local') + ' page targeting these phrases \u2014 offline reach only pays off if people can find you when they search afterward.');
+    } else if(cfg.kind === 'email'){
+      L.push('Keywords for your subject line, preheader, and first line:');
+      L.push('- ' + kws.join('\n- '));
+      L.push('Suggested preheader: See what\u2019s available at your address in about 2 minutes \u2014 no obligation.');
+      L.push('SEO tip: front-load the benefit and a location cue \u2014 subject-line keywords lift open rates the way search keywords lift rankings.');
+    } else {
+      if(cfg.withKeywords !== false){
+        L.push('Keywords to target (weave into copy, headlines, and your landing page):');
+        L.push('- ' + kws.join('\n- '));
+      }
+      L.push('Suggested meta title:  ' + meta.title);
+      L.push('Suggested meta description:  ' + meta.desc);
+      if(cfg.ctx === 'security'){
+        L.push('SEO tip: keep the landing page assessment-first with no rates or savings figures (DPS), and target these local security phrases in the page title and H1.');
+      } else {
+        L.push('SEO tip: link every ad to a ' + (loc || 'city') + '-specific landing page using these phrases in the title tag, H1, and first paragraph \u2014 and post to your Google Business Profile weekly to show up in the local map pack.');
+      }
+    }
+    return L.join('\n');
+  }
+
+  var REG = {
+    genFB:         {out:'fb_out',  svc:'fb_service',  city:'fb_city',  biz:'fb_biz',  ctx:'internet', kind:'web'},
+    genGoogle:     {out:'gg_out',  svc:'gg_service',  city:'gg_city',  biz:'gg_biz',  ctx:'internet', kind:'web', withKeywords:false},
+    genCL:         {out:'cl_out',  svc:'cl_service',  city:'cl_city',  biz:'cl_biz',  ctx:'internet', kind:'web'},
+    genMarketplace:{out:'mk_out',  svc:'mk_service',  city:'mk_city',  biz:'mk_biz',  ctx:'internet', kind:'web'},
+    genCommunity:  {out:'cm_out',  svc:'cm_service',  city:'cm_city',  biz:'cm_biz',  ctx:'internet', kind:'web'},
+    genExtra:      {out:'ex_out',  svc:'ex_service',  city:'ex_city',  biz:'ex_biz',  ctx:'internet', kind:'web'},
+    genHooks:      {out:'hl_out',  svc:'ex_service',  city:'ex_city',  biz:'ex_biz',  ctx:'internet', kind:'web'},
+    genRadio:      {out:'ra_out',  svc:'ra_service',  city:'ra_city',  biz:'ra_biz',  ctx:'internet', kind:'offline'},
+    genD2D:        {out:'d2d_out', svc:'d2d_service', city:'d2d_city', biz:'d2d_biz', ctx:'internet', kind:'offline'},
+    genPrint:      {out:'pr_out',  svcFixed:'fiber',  city:'pr_city',  biz:'pr_biz',  ctx:'internet', kind:'offline'},
+    genEmail:      {out:'em_out',  svc:'em_service',  city:null,       biz:'em_biz',  ctx:'internet', kind:'email'},
+    genADT:        {out:'adt_out', svcFixed:'security', city:'adt_city', biz:'adt_biz', ctx:'security', kind:'web'}
+  };
+
+  function injectSeo(name){
+    var cfg = REG[name]; if(!cfg) return;
+    var el = document.getElementById(cfg.out); if(!el) return;
+    var t = el.textContent;
+    if(!t || t.indexOf('--- SEO & keywords ---') !== -1) return;
+    var data = {
+      ctx: cfg.ctx,
+      service: cfg.svc ? _val(cfg.svc) : (cfg.svcFixed || 'fiber'),
+      city: cfg.city ? _val(cfg.city) : '',
+      biz: cfg.biz ? _val(cfg.biz) : '',
+      kind: cfg.kind,
+      withKeywords: cfg.withKeywords
+    };
+    var block = seoAppendix(data);
+    var m = t.match(/\n\n---[^-\n]/);
+    if(m){ t = t.slice(0, m.index) + '\n\n' + block + t.slice(m.index); }
+    else { t = t + '\n\n' + block; }
+    el.textContent = t;
+  }
+
+  Object.keys(REG).forEach(function(name){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = function(){
+      var r = orig.apply(this, arguments);
+      try { injectSeo(name); } catch(e){ /* non-fatal */ }
+      return r;
+    };
+  });
+
+  // expose for self-test
+  if(typeof module !== 'undefined') module.exports = { seoAppendix: seoAppendix, internetKeywords: internetKeywords, securityKeywords: securityKeywords, metaFor: metaFor };
+})();
 </script>
 
 <!-- ===== Dispatch Ledger: script ===== -->
