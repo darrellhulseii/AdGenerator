@@ -662,6 +662,55 @@
     margin-top: 8px;
     line-height: 1.5;
   }
+
+/* ===== Rep comp / onboarding / preflight ===== */
+.row3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+@media (max-width:600px){ .row3{grid-template-columns:1fr;} }
+table.cp-table{ width:100%; border-collapse:collapse; margin-top:8px; font-family:Arial, sans-serif; font-size:13px; }
+table.cp-table th, table.cp-table td{ padding:8px 10px; border-bottom:1px solid #e5ded0; text-align:left; }
+table.cp-table th{ background:var(--navy); color:var(--paper); font-size:11px; text-transform:uppercase; letter-spacing:.4px; }
+table.cp-table td[data-reppay], table.cp-table td[data-agkeep]{ font-weight:bold; color:var(--navy); }
+table.cp-table input{ width:90px; padding:5px 6px; font-size:13px; border:1px solid #bbb; border-radius:4px; }
+table.cp-table tbody tr:nth-child(odd){ background:#faf8f2; }
+.cp-rank1{ background:#fbf3dd !important; }
+.cp-rank1 td:nth-child(2){ font-weight:bold; }
+.cp-del{ background:none; border:none; color:#8a2b2b; cursor:pointer; font-size:16px; line-height:1; padding:0 4px; }
+.ob-progress{ height:12px; background:#e5ded0; border-radius:6px; overflow:hidden; margin-top:6px; }
+.ob-bar{ height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--gold2)); transition:width .2s; }
+.ob-group{ margin-top:16px; }
+.ob-group h3{ font-family:Arial, sans-serif; font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--navy); border-bottom:2px solid var(--gold); padding-bottom:4px; margin:0 0 8px; }
+.ob-item{ display:flex; align-items:flex-start; gap:10px; padding:7px 0; font-family:Arial, sans-serif; font-size:14px; }
+.ob-item input{ margin-top:3px; width:16px; height:16px; flex:0 0 auto; cursor:pointer; }
+.ob-item.done label{ color:#8a9; text-decoration:line-through; }
+.ob-item .ob-sub{ display:block; font-size:12px; color:#777; text-decoration:none !important; }
+.pf-verdict{ margin-top:16px; padding:14px 16px; border-radius:6px; font-family:Arial, sans-serif; font-weight:bold; font-size:15px; }
+.pf-pass{ background:#e3f3e6; color:#1f7a3a; border-left:5px solid #1f7a3a; }
+.pf-warn{ background:#fff2d9; color:#9b6a12; border-left:5px solid var(--gold); }
+.pf-fail{ background:#fbeaea; color:#8a2b2b; border-left:5px solid #8a2b2b; }
+.pf-finding{ font-family:Arial, sans-serif; font-size:13px; padding:10px 12px; margin-top:8px; border-radius:5px; background:#faf8f2; border:1px solid #e5ded0; }
+.pf-finding .pf-sev{ display:inline-block; font-size:10px; font-weight:bold; text-transform:uppercase; padding:2px 7px; border-radius:3px; margin-right:8px; letter-spacing:.4px; }
+.pf-sev.block{ background:#fbeaea; color:#8a2b2b; }
+.pf-sev.review{ background:#fff2d9; color:#9b6a12; }
+.pf-hit{ background:#ffe08a; padding:0 3px; border-radius:2px; font-weight:bold; }
+.pf-preview{ margin-top:14px; padding:14px; border:1px dashed var(--gold); border-radius:6px; background:var(--paper); font-family:Arial, sans-serif; font-size:14px; line-height:1.6; white-space:pre-wrap; }
+.pf-preview h4{ margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--navy); }
+
+
+/* ===== Rep comp tally ===== */
+.tally-total{ background:var(--navy); color:var(--paper); border-radius:8px; padding:14px 16px; margin:12px 0; }
+.tally-total .tt-label{ font-family:Arial, sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; }
+.tally-total .tt-num{ font-family:Arial, sans-serif; font-size:28px; font-weight:bold; line-height:1.2; }
+.tally-group{ margin-top:14px; }
+.tally-group h3{ font-family:Arial, sans-serif; font-size:13px; font-weight:bold; color:var(--navy); padding:6px 10px; border-radius:5px; margin:0 0 4px; }
+.tally-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 2px; border-bottom:1px solid #eee; }
+.tally-name{ font-family:Arial, sans-serif; font-size:14px; color:#222; }
+.tally-rate{ color:#8a8a8a; font-size:12px; margin-left:8px; }
+.stepper{ display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+.stepper button{ width:36px; height:36px; border:none; border-radius:7px; background:var(--gold); color:var(--navy); font-size:20px; font-weight:bold; line-height:1; cursor:pointer; }
+.stepper button:active{ transform:scale(0.93); }
+.stepper button.maxed{ opacity:.35; cursor:not-allowed; }
+.stepper input{ width:58px; text-align:center; padding:7px 4px; font-size:15px; border:1px solid #bbb; border-radius:7px; }
+
 </style>
 </head>
 <body>
@@ -697,28 +746,12 @@
   <button class="tabbtn" data-tab="breakeven">Break-Even</button>
   <button class="tabbtn" data-tab="nap">NAP / Citations</button>
   <button class="tabbtn" data-tab="ledger">Dispatch Ledger</button>
+  <button class="tabbtn" data-tab="comp">Rep Comp / Leaderboard</button>
+  <button class="tabbtn" data-tab="onboard">Onboarding</button>
+  <button class="tabbtn" data-tab="preflight">Pre-Flight Check</button>
 </nav>
 
 <main>
-
-<div class="card" style="margin-top:22px;">
-  <h2>Marketing channels covered here</h2>
-  <div class="methodgrid">
-    <div class="m">📘 Facebook &amp; Instagram ads/posts</div>
-    <div class="m">🔎 Google search ads (generic)</div>
-    <div class="m">🏘️ Nextdoor neighborhood posts</div>
-    <div class="m">🗂️ Craigslist listings</div>
-    <div class="m">⭐ Yelp / Thumbtack profiles</div>
-    <div class="m">🛒 OfferUp / FB Marketplace</div>
-    <div class="m">🖨️ Flyers &amp; door hangers</div>
-    <div class="m">🪧 Yard signs / vehicle text</div>
-    <div class="m">📻 Radio :30 scripts</div>
-    <div class="m">🚪 Door-to-door scripts</div>
-    <div class="m">✉️ Email campaigns</div>
-    <div class="m">💬 SMS blasts</div>
-    <div class="m">🛡️ ADT/DPS dealer creative</div>
-  </div>
-</div>
 
 <!-- ===================== FB / IG ===================== -->
 <div class="panel active" id="fbig">
@@ -2723,6 +2756,160 @@
   </div>
 </div>
 
+<!-- ===================== REP COMP / LEADERBOARD ===================== -->
+<div class="panel" id="comp">
+  <div class="card">
+    <h2>Commission Rate Card <span style="font-weight:normal; font-size:13px; color:#777;">— Exhibit A</span></h2>
+    <div class="notice blue">
+      Rates default to <b>Exhibit A</b> of your signed 1099 Independent Contractor Agreement. These are the <b>commissions the rep earns</b> per confirmed install. Edit any rate (the contract allows changes with 7 days' written notice) — edits save in this browser. Earnings below always use the current rate card.
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Product</th><th>Commission / install</th><th>Notes</th></tr></thead>
+        <tbody id="cp_rate_body"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="copybtn" id="cp_reset_rates" type="button" style="margin-top:0;">Reset rates to contract</button>
+      <span id="cp_rate_status" style="font-size:12px; margin-left:10px;"></span>
+    </div>
+    <div class="budget-note" style="margin-top:10px;">
+      <b>Weekly bonus:</b> +$50 when Frontier fiber installs reach 5 or more in a single week (Exhibit A). Logged manually below as bonus weeks, since production here is entered by month.<br>
+      <b>Commission trigger:</b> earned only on confirmed physical install + active service — not submitted orders or signatures (§4.1).<br>
+      <b>Chargeback:</b> if a customer cancels within 90 days and the ISP charges the company back, that commission is deducted from the rep's next payment (§4.4).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Log Production &mdash; Tally</h2>
+    <div class="row">
+      <div>
+        <label>Rep name</label>
+        <input type="text" id="cp_name" placeholder="e.g. Marcus T.">
+      </div>
+      <div>
+        <label>Month</label>
+        <input type="month" id="cp_month">
+      </div>
+    </div>
+
+    <div class="tally-total">
+      <div class="tt-label">Total sales this entry</div>
+      <div class="tt-num"><span id="cp_total">0</span> / 500</div>
+      <div class="ob-progress" style="margin-top:8px;"><div class="ob-bar" id="cp_total_bar"></div></div>
+    </div>
+
+    <div id="cp_tally"></div>
+
+    <div class="row" style="margin-top:12px;">
+      <div>
+        <label>Frontier fiber bonus weeks (5+ installs) &times; $50</label>
+        <input type="number" id="cp_bonus" value="0" min="0" step="1">
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="gen" id="cp_add" type="button" style="width:100%;">Save to leaderboard</button>
+      </div>
+    </div>
+    <div style="margin-top:8px;">
+      <button class="copybtn" id="cp_clear" type="button" style="margin-top:0;">Clear tally</button>
+      <span id="cp_status" style="font-size:12px; margin-left:10px;"></span>
+    </div>
+    <div class="budget-note" style="margin-top:8px;">Tap &minus;/+ to tally each category, or type a count. The entry is capped at 500 total sales. Saving the same rep + month again adds to their existing totals.</div>
+  </div>
+
+  <div class="card">
+    <h2>Leaderboard</h2>
+    <div class="row">
+      <div>
+        <label>Show month</label>
+        <select id="cp_filter"><option value="all">All months</option></select>
+      </div>
+      <div>
+        <label>Rank by</label>
+        <select id="cp_rankby">
+          <option value="earn">Commission earned</option>
+          <option value="units">Total installs</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="cp-table" id="cp_board_table">
+        <thead><tr><th>#</th><th>Rep</th><th>Installs</th><th>Frontier</th><th>EarthLink</th><th>ADT</th><th>Bonus</th><th>Total earned</th><th></th></tr></thead>
+        <tbody id="cp_board"></tbody>
+      </table>
+    </div>
+    <div id="cp_totals" class="budget-note" style="margin-top:8px;"></div>
+  </div>
+</div>
+
+<!-- ===================== REP ONBOARDING ===================== -->
+<div class="panel" id="onboard">
+  <div class="card">
+    <h2>New-Rep Onboarding Checklist</h2>
+    <div class="notice blue">
+      One checklist per rep, saved in this browser. Every item ties back to a real requirement &mdash; the compliance items mirror the PV Marketing / DPS rules in the <b>Compliance</b> tab, so a rep who clears this list is safe to put on doors.
+    </div>
+    <div class="row">
+      <div>
+        <label>Add a rep</label>
+        <input type="text" id="ob_newname" placeholder="Rep name">
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="gen" id="ob_add" type="button" style="width:100%;">Start checklist</button>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Rep</label>
+        <select id="ob_select"></select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="copybtn" id="ob_remove" type="button" style="margin-top:0; width:100%;">Remove selected rep</button>
+      </div>
+    </div>
+    <div class="ob-progress"><div class="ob-bar" id="ob_bar"></div></div>
+    <div id="ob_pct" class="budget-note" style="margin:6px 0 14px;"></div>
+    <div id="ob_list"></div>
+  </div>
+</div>
+
+<!-- ===================== COMPLIANCE PRE-FLIGHT ===================== -->
+<div class="panel" id="preflight">
+  <div class="card">
+    <h2>Compliance Pre-Flight Checker</h2>
+    <div class="notice blue">
+      Paste any copy &mdash; generated in this tool or written elsewhere &mdash; pick where it's going, and it gets scanned against the PV Marketing / DPS rulebook before you publish: carrier names &amp; trademarks, pricing, "guaranteed savings," income claims, cash incentives, telemarketing language, and missing opt-outs. This is a safety net, not legal advice &mdash; final word is always the written rules and your approvers.
+    </div>
+    <div class="row">
+      <div>
+        <label>Where will this run?</label>
+        <select id="pf_channel">
+          <option value="social">Social / paid social (FB, IG, Nextdoor)</option>
+          <option value="search">Paid search (Google / Bing)</option>
+          <option value="print">Print / flyer / signage / mailer</option>
+          <option value="email">Email / SMS</option>
+          <option value="d2d">Door-to-door script</option>
+          <option value="web">Website / landing page</option>
+          <option value="recruit">Recruiting ad (hiring reps)</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="gen" id="pf_run" type="button" style="width:100%;">Run pre-flight</button>
+      </div>
+    </div>
+    <label>Copy to check</label>
+    <textarea id="pf_text" rows="8" style="width:100%; box-sizing:border-box; font-family:Arial, sans-serif; font-size:14px; padding:10px;" placeholder="Paste your ad copy, flyer text, email, SMS, or script here..."></textarea>
+    <div id="pf_verdict"></div>
+    <div id="pf_findings"></div>
+    <div id="pf_preview"></div>
+  </div>
+</div>
+
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -4165,5 +4352,474 @@ function copyOut(outId, btnId){
   load();
 })();
 </script>
+<script>
+/* ================= REP COMMISSION + LEADERBOARD ================= */
+(function(){
+  var LB_KEY = 'cht-leaderboard-v2';
+  var RATE_KEY = 'cht-comp-rates-v2';
+  var MAX_TOTAL = 500;
+  var $ = function(s){ return document.querySelector(s); };
+  var money = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+
+  // Exhibit A — Commission Rate Card (rep commission per confirmed install)
+  var CARRIERS = [
+    { key:'fr', label:'Frontier — Fiber Internet', items:[
+      { id:'fr_7g',   name:'Fiber Internet — 7 Gig', rate:400, note:'ZIP code dependent' },
+      { id:'fr_5g',   name:'Fiber Internet — 5 Gig', rate:350, note:'ZIP code dependent' },
+      { id:'fr_2g',   name:'Fiber Internet — 2 Gig', rate:300, note:'ZIP code dependent' },
+      { id:'fr_1g',   name:'Fiber Internet — 1 Gig', rate:250, note:'ZIP code dependent' },
+      { id:'fr_500',  name:'Internet — 500 Mbps',    rate:125, note:'ZIP code dependent' },
+      { id:'fr_c2f',  name:'Copper-to-Fiber Upgrade', rate:50,  note:'Existing customer' },
+      { id:'fr_whw',  name:'Whole-Home Wi-Fi (WHW)', rate:40,  note:'Hardware activated' },
+      { id:'fr_vas',  name:'Value Added Service (VAS)', rate:25, note:'Activated in system' },
+      { id:'fr_voip', name:'VoIP Line',              rate:75,  note:'Voice activated & tested' }
+    ]},
+    { key:'el', label:'EarthLink — Fiber & Wireless', items:[
+      { id:'el_f5g',    name:'Fiber — 5 Gig',      rate:250, note:'Confirmed installation' },
+      { id:'el_f2g',    name:'Fiber — 2 Gig',      rate:200, note:'Confirmed installation' },
+      { id:'el_f1g',    name:'Fiber — 1 Gig',      rate:150, note:'Confirmed installation' },
+      { id:'el_f500',   name:'Fiber — 500 Mbps',   rate:125, note:'Confirmed installation' },
+      { id:'el_f100',   name:'Fiber — 100 Mbps',   rate:75,  note:'Confirmed installation' },
+      { id:'el_wun',    name:'Wireless — Unlimited', rate:100, note:'SIM activated' },
+      { id:'el_wess',   name:'Wireless — Essentials', rate:45, note:'SIM activated' },
+      { id:'el_easy',   name:'Easy Tech (VAS)',    rate:10,  note:'Service activated' },
+      { id:'el_protect',name:'Protect Plus (VAS)', rate:10,  note:'Service activated' }
+    ]},
+    { key:'adt', label:'ADT — Home Security', items:[
+      { id:'adt_bronze',   name:'ADT — Bronze Package', rate:500, note:'Monitored account activated' },
+      { id:'adt_silver',   name:'ADT — Silver Package', rate:600, note:'Monitored account activated' },
+      { id:'adt_gold',     name:'ADT — Gold Package',   rate:650, note:'Monitored account activated' },
+      { id:'adt_takeover', name:'ADT — Service Only (Takeover)', rate:750, note:'Takeover of existing system' }
+    ]}
+  ];
+  var PROD = {}; var CARRIER_OF = {}; var ALL_IDS = [];
+  CARRIERS.forEach(function(c){ c.items.forEach(function(it){ PROD[it.id]=it; CARRIER_OF[it.id]=c.key; ALL_IDS.push(it.id); }); });
+  var BONUS_AMT = 50;
+
+  function loadRates(){ try{ return JSON.parse(localStorage.getItem(RATE_KEY))||{}; }catch(e){ return {}; } }
+  function saveRates(r){ try{ localStorage.setItem(RATE_KEY, JSON.stringify(r)); }catch(e){} }
+  function getRate(id){
+    var el = document.getElementById('rate_'+id);
+    if(el) return +el.value||0;
+    return PROD[id] ? PROD[id].rate : 0;
+  }
+  function carrierBg(k){ return k==='fr'?'#eaf0f8':(k==='el'?'#e7f3ea':'#f0e9f5'); }
+
+  /* ----- rate card (editable Exhibit A) ----- */
+  function buildRateCard(){
+    var saved = loadRates();
+    var body = $('#cp_rate_body'); if(!body) return;
+    var rows = '';
+    CARRIERS.forEach(function(c){
+      rows += '<tr><td colspan="3" style="background:'+carrierBg(c.key)+'; font-weight:bold; color:var(--navy);">'+c.label+'</td></tr>';
+      c.items.forEach(function(it){
+        var val = (saved[it.id]!==undefined) ? saved[it.id] : it.rate;
+        rows += '<tr><td>'+it.name+'</td><td><input type="number" class="cp-rate" data-id="'+it.id+'" id="rate_'+it.id+'" value="'+val+'" min="0" step="5"></td><td style="color:#777; font-size:12px;">'+it.note+'</td></tr>';
+      });
+    });
+    body.innerHTML = rows;
+    body.querySelectorAll('.cp-rate').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var r = loadRates(); r[inp.dataset.id] = +inp.value||0; saveRates(r);
+        var lbl = document.getElementById('tallyrate_'+inp.dataset.id);
+        if(lbl) lbl.textContent = money(getRate(inp.dataset.id));
+        renderBoard();
+      });
+    });
+  }
+  function resetRates(){
+    saveRates({});
+    ALL_IDS.forEach(function(id){
+      var el=document.getElementById('rate_'+id); if(el) el.value=PROD[id].rate;
+      var lbl=document.getElementById('tallyrate_'+id); if(lbl) lbl.textContent=money(PROD[id].rate);
+    });
+    renderBoard();
+    var s=$('#cp_rate_status'); if(s){ s.textContent='Reset to Exhibit A.'; setTimeout(function(){ s.textContent=''; },2500); }
+  }
+
+  /* ----- tally board (per-category counters, capped at MAX_TOTAL) ----- */
+  function tallyInput(id){ return document.querySelector('.tally-in[data-id="'+id+'"]'); }
+  function tallyCount(id){ var el=tallyInput(id); return el ? Math.max(0, Math.floor(+el.value||0)) : 0; }
+  function tallyTotal(){ return ALL_IDS.reduce(function(s,id){ return s+tallyCount(id); }, 0); }
+
+  function buildTally(){
+    var box = $('#cp_tally'); if(!box) return;
+    var html = '';
+    CARRIERS.forEach(function(c){
+      html += '<div class="tally-group"><h3 style="background:'+carrierBg(c.key)+';">'+c.label+'</h3>';
+      c.items.forEach(function(it){
+        html += '<div class="tally-row">'
+             +    '<div class="tally-name">'+it.name+'<span class="tally-rate" id="tallyrate_'+it.id+'">'+money(getRate(it.id))+'</span></div>'
+             +    '<div class="stepper">'
+             +      '<button type="button" class="step-dn" data-id="'+it.id+'" aria-label="decrease">&minus;</button>'
+             +      '<input type="number" class="tally-in" data-id="'+it.id+'" value="0" min="0" inputmode="numeric">'
+             +      '<button type="button" class="step-up" data-id="'+it.id+'" aria-label="increase">+</button>'
+             +    '</div>'
+             +  '</div>';
+      });
+      html += '</div>';
+    });
+    box.innerHTML = html;
+
+    box.querySelectorAll('.step-up').forEach(function(b){
+      b.addEventListener('click', function(){
+        if(tallyTotal() >= MAX_TOTAL) return;
+        var inp = tallyInput(b.dataset.id); inp.value = tallyCount(b.dataset.id) + 1; recalcTotal();
+      });
+    });
+    box.querySelectorAll('.step-dn').forEach(function(b){
+      b.addEventListener('click', function(){
+        var inp = tallyInput(b.dataset.id); inp.value = Math.max(0, tallyCount(b.dataset.id) - 1); recalcTotal();
+      });
+    });
+    box.querySelectorAll('.tally-in').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var v = Math.max(0, Math.floor(+inp.value||0));
+        // clamp so the running total can't exceed MAX_TOTAL
+        var others = tallyTotal() - tallyCount(inp.dataset.id);
+        if(others + v > MAX_TOTAL) v = Math.max(0, MAX_TOTAL - others);
+        inp.value = v;
+        recalcTotal();
+      });
+    });
+    recalcTotal();
+  }
+
+  function recalcTotal(){
+    var total = tallyTotal();
+    var t = $('#cp_total'); if(t) t.textContent = total;
+    var bar = $('#cp_total_bar'); if(bar) bar.style.width = Math.min(100, total/MAX_TOTAL*100) + '%';
+    var maxed = total >= MAX_TOTAL;
+    // dim the + buttons when the cap is reached
+    document.querySelectorAll('#cp_tally .step-up').forEach(function(b){
+      if(maxed) b.classList.add('maxed'); else b.classList.remove('maxed');
+    });
+  }
+  function clearTally(){ ALL_IDS.forEach(function(id){ var el=tallyInput(id); if(el) el.value=0; }); recalcTotal(); }
+
+  /* ----- leaderboard storage ----- */
+  function loadBoard(){ try{ return JSON.parse(localStorage.getItem(LB_KEY))||[]; }catch(e){ return []; } }
+  function saveBoard(b){ try{ localStorage.setItem(LB_KEY, JSON.stringify(b)); }catch(e){} }
+
+  function carrierEarn(lines){
+    var out = { fr:0, el:0, adt:0 }, units=0;
+    Object.keys(lines).forEach(function(id){
+      var q = lines[id]||0; units += q;
+      var k = CARRIER_OF[id]; if(k!==undefined) out[k] += q*getRate(id);
+    });
+    return { by:out, units:units, total:out.fr+out.el+out.adt };
+  }
+
+  function refreshFilter(){
+    var sel = $('#cp_filter'); if(!sel) return;
+    var cur = sel.value; var months={};
+    loadBoard().forEach(function(e){ if(e.month) months[e.month]=true; });
+    var opts = ['<option value="all">All months</option>'];
+    Object.keys(months).sort().reverse().forEach(function(m){ opts.push('<option value="'+m+'">'+m+'</option>'); });
+    sel.innerHTML = opts.join('');
+    if(cur && sel.querySelector('option[value="'+cur+'"]')) sel.value = cur;
+  }
+
+  function renderBoard(){
+    var body = $('#cp_board'); if(!body) return;
+    var filter = $('#cp_filter') ? $('#cp_filter').value : 'all';
+    var rankby = $('#cp_rankby') ? $('#cp_rankby').value : 'earn';
+
+    var agg = {};
+    loadBoard().forEach(function(e){
+      if(filter!=='all' && e.month!==filter) return;
+      var key = e.name.toLowerCase();
+      if(!agg[key]) agg[key] = { name:e.name, lines:{}, bonusWeeks:0, ids:[] };
+      Object.keys(e.lines||{}).forEach(function(id){ agg[key].lines[id]=(agg[key].lines[id]||0)+(e.lines[id]||0); });
+      agg[key].bonusWeeks += (e.bonusWeeks||0);
+      agg[key].ids.push(e.id);
+    });
+
+    var rows = Object.keys(agg).map(function(k){
+      var r = agg[k]; var ce = carrierEarn(r.lines);
+      var bonus = r.bonusWeeks*BONUS_AMT;
+      return { name:r.name, by:ce.by, units:ce.units, bonus:bonus, total:ce.total+bonus, ids:r.ids };
+    });
+    rows.sort(function(a,b){ return rankby==='units' ? b.units-a.units : b.total-a.total; });
+
+    if(!rows.length){ body.innerHTML = '<tr><td colspan="9" style="color:#999; padding:16px;">No production logged yet.</td></tr>'; $('#cp_totals').textContent=''; return; }
+
+    body.innerHTML = rows.map(function(r,i){
+      var cls = i===0 ? ' class="cp-rank1"' : '';
+      var medal = i===0?'🥇':(i===1?'🥈':(i===2?'🥉':(i+1)));
+      var del = '<button class="cp-del" data-ids="'+r.ids.join(',')+'" title="Remove this rep\'s entries in view">&times;</button>';
+      return '<tr'+cls+'><td>'+medal+'</td><td>'+r.name+'</td><td>'+r.units+'</td><td>'+money(r.by.fr)+'</td><td>'+money(r.by.el)+'</td><td>'+money(r.by.adt)+'</td><td>'+money(r.bonus)+'</td><td><b>'+money(r.total)+'</b></td><td>'+del+'</td></tr>';
+    }).join('');
+
+    var tUnits = rows.reduce(function(s,r){return s+r.units;},0);
+    var tTotal = rows.reduce(function(s,r){return s+r.total;},0);
+    var tBonus = rows.reduce(function(s,r){return s+r.bonus;},0);
+    $('#cp_totals').innerHTML = '<b>Team totals'+(filter!=='all'?' ('+filter+')':'')+':</b> '+tUnits+' installs · commissions owed <b>'+money(tTotal)+'</b>'+(tBonus?' (incl. '+money(tBonus)+' bonuses)':'');
+
+    body.querySelectorAll('.cp-del').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var ids = btn.dataset.ids.split(',');
+        saveBoard(loadBoard().filter(function(e){ return ids.indexOf(String(e.id))===-1; }));
+        refreshFilter(); renderBoard();
+      });
+    });
+  }
+
+  function saveEntry(){
+    var name = ($('#cp_name').value||'').trim();
+    var month = $('#cp_month').value || 'Unassigned';
+    var bonusWeeks = Math.max(0, Math.floor(+$('#cp_bonus').value||0));
+    var st = $('#cp_status');
+    var lines = {}; ALL_IDS.forEach(function(id){ var c=tallyCount(id); if(c>0) lines[id]=c; });
+    if(!name){ if(st){ st.textContent='Enter a rep name first.'; } return; }
+    if(!Object.keys(lines).length && !bonusWeeks){ if(st){ st.textContent='Tally at least one sale.'; } return; }
+
+    var board = loadBoard();
+    var existing = board.filter(function(e){ return e.name.toLowerCase()===name.toLowerCase() && e.month===month; })[0];
+    if(existing){
+      Object.keys(lines).forEach(function(id){ existing.lines[id]=(existing.lines[id]||0)+lines[id]; });
+      existing.bonusWeeks = (existing.bonusWeeks||0)+bonusWeeks;
+    } else {
+      board.push({ id:Date.now()+Math.floor(Math.random()*1000), name:name, month:month, lines:lines, bonusWeeks:bonusWeeks });
+    }
+    saveBoard(board);
+    clearTally(); $('#cp_bonus').value=0;
+    refreshFilter(); renderBoard();
+    if(st){ st.textContent='Saved '+name+'.'; setTimeout(function(){ st.textContent=''; },2500); }
+  }
+
+  // wire up
+  buildRateCard();
+  buildTally();
+  var rBtn=$('#cp_reset_rates'); if(rBtn) rBtn.addEventListener('click', resetRates);
+  var addBtn=$('#cp_add'); if(addBtn) addBtn.addEventListener('click', saveEntry);
+  var clrBtn=$('#cp_clear'); if(clrBtn) clrBtn.addEventListener('click', clearTally);
+  var fEl=$('#cp_filter'); if(fEl) fEl.addEventListener('change', renderBoard);
+  var rkEl=$('#cp_rankby'); if(rkEl) rkEl.addEventListener('change', renderBoard);
+  refreshFilter(); renderBoard();
+})();
+
+/* ================= REP ONBOARDING CHECKLIST ================= */
+(function(){
+  var OB_KEY = 'cht-onboarding-v1';
+  var $ = function(s){ return document.querySelector(s); };
+  var TEMPLATE = [
+    { group:'Paperwork & Setup', items:[
+      { id:'w9', t:'W-9 collected (1099 independent contractor)' },
+      { id:'ica', t:'Independent Contractor Agreement signed' },
+      { id:'id', t:'Photo ID + contact info on file' },
+      { id:'pay', t:'Payout method set up (direct deposit / details confirmed)' }
+    ]},
+    { group:'Credentials & Territory', items:[
+      { id:'terr', t:'Territory assigned', sub:'Inland Empire / South Bay lane confirmed' },
+      { id:'badge', t:'Dealer ID / badge issued for door knocking' },
+      { id:'perm', t:'Local solicitation permit checked for assigned cities', sub:'Some SoCal cities require a permit for D2D' },
+      { id:'crm', t:'Added to lead tracker / field system access granted' }
+    ]},
+    { group:'Product Training', items:[
+      { id:'fiber', t:'Frontier fiber offer sheet walked through (current tiers)' },
+      { id:'el', t:'EarthLink reseller basics covered' },
+      { id:'adt', t:'ADT / DPS security pitch + bundle covered' },
+      { id:'pitch', t:'Ran the 5-step live sales flow (from D2D tab) in a role-play' }
+    ]},
+    { group:'Compliance Sign-Off (required before doors)', items:[
+      { id:'cbrand', t:'Understands social/paid must be generic — no carrier names, logos, or pricing', sub:'Mirrors PV Marketing rule' },
+      { id:'cclaims', t:'No "guaranteed savings," income, or earnings claims', sub:'PV + DPS' },
+      { id:'ccash', t:'No cash incentives to customers without written DPS approval' },
+      { id:'ctele', t:'No telemarketing / auto-dialing under any circumstance', sub:'DPS hard rule' },
+      { id:'copt', t:'Any email/SMS includes an opt-out line' },
+      { id:'cack', t:'Signed compliance acknowledgment on file' }
+    ]},
+    { group:'First Week', items:[
+      { id:'ride', t:'Ride-along / shadow shift completed' },
+      { id:'first', t:'First submitted deal reviewed for quality' },
+      { id:'check', t:'End-of-week check-in scheduled' }
+    ]}
+  ];
+  var allIds = TEMPLATE.reduce(function(a,g){ return a.concat(g.items.map(function(i){return i.id;})); }, []);
+
+  function load(){ try{ return JSON.parse(localStorage.getItem(OB_KEY))||{}; }catch(e){ return {}; } }
+  function save(d){ try{ localStorage.setItem(OB_KEY, JSON.stringify(d)); }catch(e){} }
+
+  function refreshSelect(){
+    var sel = $('#ob_select'); if(!sel) return;
+    var data = load();
+    var names = Object.keys(data);
+    var cur = sel.value;
+    if(!names.length){ sel.innerHTML = '<option value="">— no reps yet —</option>'; }
+    else { sel.innerHTML = names.map(function(n){ return '<option value="'+encodeURIComponent(n)+'">'+n+'</option>'; }).join(''); }
+    if(cur && sel.querySelector('option[value="'+cur+'"]')) sel.value = cur;
+  }
+
+  function currentName(){
+    var sel = $('#ob_select'); if(!sel||!sel.value) return null;
+    return decodeURIComponent(sel.value);
+  }
+
+  function render(){
+    var list = $('#ob_list'); if(!list) return;
+    var name = currentName();
+    if(!name){ list.innerHTML = '<div class="budget-note">Add a rep above to start a checklist.</div>'; $('#ob_bar').style.width='0'; $('#ob_pct').textContent=''; return; }
+    var data = load();
+    var state = data[name] || {};
+
+    var html = '';
+    TEMPLATE.forEach(function(g){
+      html += '<div class="ob-group"><h3>'+g.group+'</h3>';
+      g.items.forEach(function(it){
+        var done = state[it.id] ? ' done' : '';
+        var chk = state[it.id] ? ' checked' : '';
+        var sub = it.sub ? '<span class="ob-sub">'+it.sub+'</span>' : '';
+        html += '<div class="ob-item'+done+'"><input type="checkbox" data-id="'+it.id+'"'+chk+'><label>'+it.t+sub+'</label></div>';
+      });
+      html += '</div>';
+    });
+    list.innerHTML = html;
+
+    var done = allIds.filter(function(id){ return state[id]; }).length;
+    var pct = Math.round(done/allIds.length*100);
+    $('#ob_bar').style.width = pct+'%';
+    $('#ob_pct').innerHTML = '<b>'+name+'</b> — '+done+' of '+allIds.length+' complete ('+pct+'%)'+(pct===100?' ✅ cleared for doors':'');
+
+    list.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
+      cb.addEventListener('change', function(){
+        var d = load(); if(!d[name]) d[name]={};
+        d[name][cb.dataset.id] = cb.checked;
+        save(d); render();
+      });
+    });
+  }
+
+  function addRep(){
+    var inp = $('#ob_newname'); var name=(inp.value||'').trim();
+    if(!name) return;
+    var d = load();
+    if(!d[name]) d[name] = {};
+    save(d); inp.value='';
+    refreshSelect();
+    var sel=$('#ob_select'); sel.value=encodeURIComponent(name);
+    render();
+  }
+  function removeRep(){
+    var name = currentName(); if(!name) return;
+    var d = load(); delete d[name]; save(d);
+    refreshSelect(); render();
+  }
+
+  var addBtn=$('#ob_add'); if(addBtn) addBtn.addEventListener('click', addRep);
+  var rmBtn=$('#ob_remove'); if(rmBtn) rmBtn.addEventListener('click', removeRep);
+  var selEl=$('#ob_select'); if(selEl) selEl.addEventListener('change', render);
+  var nameEl=$('#ob_newname'); if(nameEl) nameEl.addEventListener('keydown', function(e){ if(e.key==='Enter') addRep(); });
+  refreshSelect(); render();
+})();
+
+/* ================= COMPLIANCE PRE-FLIGHT CHECKER ================= */
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // Rule library. Each rule: label, severity, regex, applies-to channels, why.
+  var RULES = [
+    { key:'carrier', sev:'block', why:'Carrier names/trademarks are not allowed on generic (non-branded) channels — needs PV Marketing sign-off and an approved logo asset.',
+      channels:['social','search','print','email','web','recruit'],
+      re:/\b(frontier|earthlink|at&?t|verizon|adt|direct protection)\b/gi },
+    { key:'price', sev:'block', why:'Pricing/dollar amounts make copy "branded" — pull the number or route it through PV Marketing.',
+      channels:['social','search','recruit'],
+      re:/(\$\s?\d[\d,]*(\.\d+)?|\b\d+\s?(dollars|bucks)\b|\b\d+\s?\/\s?mo\b|\bper month\b|\bmonth\b)/gi },
+    { key:'guarantee', sev:'block', why:'"Guaranteed savings" and similar promises are prohibited claims.',
+      channels:['social','search','print','email','d2d','web','recruit'],
+      re:/\b(guarantee(d|s)?|guaranteed savings|promise|risk[- ]free|no risk|100%)\b/gi },
+    { key:'savings', sev:'review', why:'Savings claims are high-risk — must be qualified/substantiated or dropped. Avoid absolute "save $X" language.',
+      channels:['social','search','print','email','d2d','web'],
+      re:/\b(save|savings|slash your bill|cut your bill|lower your bill|cheaper|discount|deal|% ?off)\b/gi },
+    { key:'income', sev:'block', why:'Income/earnings claims are prohibited — even in recruiting ads, don\'t state or imply guaranteed pay.',
+      channels:['social','search','print','email','web','recruit','d2d'],
+      re:/(\$\s?\d[\d,]*\s?(k|\/wk|\/week|\/mo|\/month|a week|a month|per week|per month|weekly|monthly)|\b(make|earn|income|up to)\s+\$?\d|\bsix[- ]figure|\bunlimited (income|earning|commission)|\bget rich|\bfinancial freedom)/gi },
+    { key:'cash', sev:'block', why:'Cash/monetary incentives to customers need prior written DPS authorization.',
+      channels:['social','search','print','email','d2d','web'],
+      re:/\b(cash back|cashback|gift card|free \$|rebate|bonus cash|refer.{0,12}\$|\$?\d+\s?(gift|reward))\b/gi },
+    { key:'authorized', sev:'review', why:'The "Authorized Reseller/Sales Agent" phrase is not allowed on social/paid — fine face-to-face and on approved assets only.',
+      channels:['social','search'],
+      re:/\bauthorized (reseller|sales agent|dealer)\b/gi },
+    { key:'optout', sev:'review', why:'Email/SMS must include an opt-out (unsubscribe / reply STOP). None detected — add one.',
+      channels:['email'], missing:true,
+      re:/\b(unsubscribe|opt[- ]?out|reply stop|text stop|stop to)\b/i }
+  ];
+
+  function run(){
+    var text = $('#pf_text').value || '';
+    var ch = $('#pf_channel').value;
+    var verdict = $('#pf_verdict');
+    var findEl = $('#pf_findings');
+    var prevEl = $('#pf_preview');
+
+    if(!text.trim()){
+      verdict.innerHTML = '<div class="pf-verdict pf-warn">Paste some copy first.</div>';
+      findEl.innerHTML=''; prevEl.innerHTML=''; return;
+    }
+
+    var findings = [];
+    var highlights = []; // {start,end}
+    RULES.forEach(function(rule){
+      if(rule.channels.indexOf(ch)===-1) return;
+      if(rule.missing){
+        if(!rule.re.test(text)){
+          findings.push({ sev:rule.sev, key:rule.key, why:rule.why, terms:[] });
+        }
+        return;
+      }
+      var terms = {}; var m; var re = new RegExp(rule.re.source, rule.re.flags);
+      while((m = re.exec(text))){
+        if(m[0].length===0){ re.lastIndex++; continue; }
+        terms[m[0].toLowerCase()] = true;
+        highlights.push({ start:m.index, end:m.index+m[0].length });
+      }
+      var list = Object.keys(terms);
+      if(list.length) findings.push({ sev:rule.sev, key:rule.key, why:rule.why, terms:list });
+    });
+
+    var blocks = findings.filter(function(f){ return f.sev==='block'; });
+    var reviews = findings.filter(function(f){ return f.sev==='review'; });
+
+    if(!findings.length){
+      verdict.innerHTML = '<div class="pf-verdict pf-pass">✓ Clear for '+chLabel(ch)+' — no banned terms detected. Branded assets still need approval; final call is the written rules.</div>';
+    } else if(blocks.length){
+      verdict.innerHTML = '<div class="pf-verdict pf-fail">✕ Not ready to publish — '+blocks.length+' blocking issue'+(blocks.length>1?'s':'')+(reviews.length?' and '+reviews.length+' to review':'')+'. Fix these before it goes on '+chLabel(ch)+'.</div>';
+    } else {
+      verdict.innerHTML = '<div class="pf-verdict pf-warn">⚠ '+reviews.length+' item'+(reviews.length>1?'s':'')+' to review for '+chLabel(ch)+'. No hard blockers, but double-check these.</div>';
+    }
+
+    findEl.innerHTML = findings.map(function(f){
+      var sevlabel = f.sev==='block'?'Block':'Review';
+      var termhtml = f.terms.length ? ' <b>Found:</b> '+f.terms.map(function(t){ return '<span class="pf-hit">'+esc(t)+'</span>'; }).join(', ')+'.' : '';
+      return '<div class="pf-finding"><span class="pf-sev '+f.sev+'">'+sevlabel+'</span>'+f.why+termhtml+'</div>';
+    }).join('');
+
+    // highlighted preview
+    if(highlights.length){
+      highlights.sort(function(a,b){ return a.start-b.start; });
+      // merge overlaps
+      var merged=[]; highlights.forEach(function(h){
+        var last=merged[merged.length-1];
+        if(last && h.start<=last.end){ last.end=Math.max(last.end,h.end); } else { merged.push({start:h.start,end:h.end}); }
+      });
+      var out=''; var pos=0;
+      merged.forEach(function(h){ out += esc(text.slice(pos,h.start)) + '<span class="pf-hit">'+esc(text.slice(h.start,h.end))+'</span>'; pos=h.end; });
+      out += esc(text.slice(pos));
+      prevEl.innerHTML = '<div class="pf-preview"><h4>Flagged copy</h4>'+out+'</div>';
+    } else {
+      prevEl.innerHTML='';
+    }
+  }
+  function chLabel(ch){
+    return { social:'social / paid social', search:'paid search', print:'print / signage', email:'email / SMS', d2d:'a door-to-door script', web:'the website', recruit:'a recruiting ad' }[ch] || ch;
+  }
+
+  var runBtn=$('#pf_run'); if(runBtn) runBtn.addEventListener('click', run);
+  var taEl=$('#pf_text'); if(taEl) taEl.addEventListener('input', function(){ if($('#pf_verdict').innerHTML) run(); });
+  var chEl=$('#pf_channel'); if(chEl) chEl.addEventListener('change', function(){ if($('#pf_verdict').innerHTML) run(); });
+})();
+</script>
+
 </body>
 </html>
