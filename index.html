@@ -284,6 +284,34 @@
   .budget-summary .box .label{ font-size:12px; color:#c9d3e0; }
   .budget-summary .box .value{ font-size:22px; font-weight:bold; margin-top:4px; }
 </style>
+<!-- ===== Ops tools: styles ===== -->
+<style>
+  input[type=number], input[type=date], textarea{
+    width:100%; padding:9px; font-family:Arial, sans-serif; font-size:14px;
+    border:1px solid #bbb; border-radius:4px;
+  }
+  textarea{ resize:vertical; min-height:52px; }
+  .badge{ display:inline-block; font-family:Arial, sans-serif; font-size:11px; font-weight:bold;
+    padding:3px 9px; border-radius:999px; letter-spacing:.3px; }
+  .badge.draft{ background:#e2e2e2; color:#444; }
+  .badge.submitted{ background:#eaf0f8; color:#1c4f9c; }
+  .badge.approved{ background:#e3f3e6; color:#1f7a3a; }
+  .badge.revise{ background:#fff2d9; color:#9b6a12; }
+  .badge.rejected{ background:#fbeaea; color:#8a2b2b; }
+  .del-btn{ background:#fbeaea; color:#8a2b2b; border:1px solid #e3b7b7; border-radius:4px;
+    font-family:Arial, sans-serif; font-size:12px; font-weight:bold; padding:4px 9px; cursor:pointer; }
+  .del-btn:hover{ background:#f5d9d9; }
+  .budget-table select.rowstatus{ width:auto; min-width:120px; padding:4px 6px; font-size:12px; }
+  #approvals_body td, #nap_body td{ text-align:left; vertical-align:top; }
+  #approvals_body td.ctr, #nap_body td.ctr{ text-align:center; }
+  .muted{ color:#888; font-style:italic; }
+  .warnbox{ font-family:Arial, sans-serif; font-size:13px; color:#8a2b2b; background:#fbeaea;
+    border-left:4px solid #8a2b2b; padding:10px 12px; border-radius:4px; margin-top:14px; }
+  .progwrap{ background:#e6e6e6; border-radius:999px; height:14px; overflow:hidden; margin:4px 0 6px; }
+  .progbar{ height:100%; background:var(--gold); width:0%; transition:width .25s; }
+  .progrow{ display:flex; gap:22px; flex-wrap:wrap; font-family:Arial, sans-serif; font-size:13px; margin-bottom:4px; }
+  .progrow b{ color:var(--navy); }
+</style>
 <!-- ===== Dispatch Ledger: fonts + scoped styles ===== -->
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -665,6 +693,9 @@
   <button class="tabbtn" data-tab="cmo">CMO Wisdom</button>
   <button class="tabbtn" data-tab="budget">Budget &amp; ROI</button>
   <button class="tabbtn" data-tab="rules">Compliance</button>
+  <button class="tabbtn" data-tab="approvals">Approvals</button>
+  <button class="tabbtn" data-tab="breakeven">Break-Even</button>
+  <button class="tabbtn" data-tab="nap">NAP / Citations</button>
   <button class="tabbtn" data-tab="ledger">Dispatch Ledger</button>
 </nav>
 
@@ -2179,6 +2210,174 @@
 </div>
 
 
+
+<!-- ===================== APPROVAL TRACKER ===================== -->
+<div class="panel" id="approvals">
+  <div class="card">
+    <h2>Approval Tracker &mdash; PV Marketing &amp; DPS</h2>
+    <div class="notice blue">
+      Log every asset that needs written sign-off before it goes live. Branded fiber/carrier pieces (logos, carrier names, pricing) go to <b>PV Marketing</b> at PerfectVision; branded ADT/security pieces and any cash-incentive offers go to <b>DPS</b> (Direct Protection Security). Generic, non-branded copy doesn't need pre-approval. This list is saved in this browser.
+    </div>
+    <div class="row">
+      <div>
+        <label>Asset name</label>
+        <input type="text" id="ap_name" placeholder="e.g. Winchester fiber flyer v2">
+      </div>
+      <div>
+        <label>Type</label>
+        <select id="ap_type">
+          <option>Facebook / IG ad</option><option>Google ad</option>
+          <option>Flyer / door hanger</option><option>Yard sign</option>
+          <option>Vehicle wrap</option><option>Print / EDDM</option>
+          <option>Email / SMS</option><option>Landing page</option>
+          <option>Social post</option><option>Referral / incentive offer</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Submit to</label>
+        <select id="ap_approver">
+          <option>PV Marketing (PerfectVision)</option>
+          <option>DPS (Direct Protection Security)</option>
+        </select>
+      </div>
+      <div>
+        <label>Date submitted</label>
+        <input type="date" id="ap_submitted">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Status</label>
+        <select id="ap_status">
+          <option>Draft</option><option selected>Submitted</option>
+          <option>Approved</option><option>Needs changes</option><option>Rejected</option>
+        </select>
+      </div>
+      <div>
+        <label>Notes (optional)</label>
+        <input type="text" id="ap_notes" placeholder="reviewer, ticket #, what changed">
+      </div>
+    </div>
+    <button class="gen" id="ap_add">Add to tracker</button>
+
+    <div id="ap_summary" style="font-family:Arial,sans-serif;font-size:13px;margin-top:16px;color:var(--navy2);"></div>
+    <table class="budget-table" style="margin-top:10px;">
+      <thead>
+        <tr><th>Asset</th><th>Type</th><th>Approver</th><th>Submitted</th><th>Status</th><th>Decided</th><th>Notes</th><th></th></tr>
+      </thead>
+      <tbody id="approvals_body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== BREAK-EVEN CALCULATOR ===================== -->
+<div class="panel" id="breakeven">
+  <div class="card">
+    <h2>Goal / Break-Even Calculator</h2>
+    <div class="notice blue">
+      Work backward from a monthly take-home goal to the installs, leads, and doors it takes to hit it. Pull real numbers from your <b>Dispatch Ledger</b> (net per deal) and the <b>Budget &amp; ROI</b> benchmark table (typical cost-per-lead and close rates) &mdash; or start with the defaults and adjust. Saved in this browser.
+    </div>
+    <div class="row">
+      <div>
+        <label>Monthly net profit goal ($)</label>
+        <input type="number" id="be_goal" value="8000" min="0" step="100">
+      </div>
+      <div>
+        <label>Monthly fixed costs / overhead ($)</label>
+        <input type="number" id="be_fixed" value="1500" min="0" step="50">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Avg net commission per sale ($)</label>
+        <input type="number" id="be_net" value="250" min="0" step="10">
+      </div>
+      <div>
+        <label>Close rate (% of leads that buy)</label>
+        <input type="number" id="be_close" value="30" min="1" max="100" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Cost per lead / door ($, 0 if none)</label>
+        <input type="number" id="be_cpl" value="0" min="0" step="1">
+      </div>
+      <div>
+        <label>Working days per month</label>
+        <input type="number" id="be_days" value="22" min="1" max="31" step="1">
+      </div>
+    </div>
+
+    <div class="budget-summary" id="be_results"></div>
+    <div id="be_warn"></div>
+    <div class="budget-note" style="margin-top:12px;">
+      Sales and leads round up &mdash; you can't sell half an install. "Leads / doors" assumes each counts as one lead; at the door that's roughly your quality contacts, not every knock.
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAP / CITATIONS ===================== -->
+<div class="panel" id="nap">
+  <div class="card">
+    <h2>NAP Consistency &amp; Citations</h2>
+    <div class="notice blue">
+      <b>NAP = Name, Address, Phone.</b> Search engines trust a business more when its NAP is <i>identical</i> everywhere online &mdash; same spelling, same format, same phone number. Enter your canonical NAP once, copy it, and paste the exact same block into every directory below. Saved in this browser.
+    </div>
+    <div class="row">
+      <div>
+        <label>Business name (exact)</label>
+        <input type="text" id="nap_name" placeholder="Your Business Name LLC">
+      </div>
+      <div>
+        <label>Phone</label>
+        <input type="tel" id="nap_phone" placeholder="(555) 555-5555">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Street address (or leave blank if service-area)</label>
+        <input type="text" id="nap_addr" placeholder="123 Main St, Suite B">
+      </div>
+      <div>
+        <label>City, State ZIP</label>
+        <input type="text" id="nap_city" placeholder="City, CA 00000">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Website</label>
+        <input type="text" id="nap_web" placeholder="www.yoursite.com">
+      </div>
+      <div>
+        <label>Hours</label>
+        <input type="text" id="nap_hours" placeholder="Mon-Sat 8am-7pm">
+      </div>
+    </div>
+    <button class="copybtn" id="nap_copy" style="margin-top:14px;">Copy NAP block</button>
+    <div class="budget-note" style="margin-top:8px;">
+      Service-area business with no walk-in office? Hide the street address on Google Business Profile (set a service area instead) &mdash; but keep the <i>name and phone</i> identical everywhere.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Citation checklist</h2>
+    <div class="progrow">
+      <span>Claimed: <b id="nap_claimed">0/0</b></span>
+      <span>NAP-verified: <b id="nap_verified">0/0</b></span>
+    </div>
+    <div class="progwrap"><div class="progbar" id="nap_prog"></div></div>
+    <table class="budget-table" style="margin-top:12px;">
+      <thead>
+        <tr><th>Directory</th><th>Priority</th><th class="ctr">Claimed</th><th class="ctr">NAP matches</th><th>Why it matters</th></tr>
+      </thead>
+      <tbody id="nap_body"></tbody>
+    </table>
+  </div>
+</div>
+
 <!-- ===================== DISPATCH LEDGER ===================== -->
 <div class="panel" id="ledger">
   <div class="ledger-scope">
@@ -3663,6 +3862,182 @@ function copyOut(outId, btnId){
 
   // expose for self-test
   if(typeof module !== 'undefined') module.exports = { seoAppendix: seoAppendix, internetKeywords: internetKeywords, securityKeywords: securityKeywords, metaFor: metaFor };
+})();
+</script>
+
+<!-- ===== Ops tools: script ===== -->
+<script>
+/* ===== Ops tools: Approval tracker, Break-even calculator, NAP citations ===== */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function today(){ return new Date().toISOString().slice(0,10); }
+  function money(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+
+  /* ---------- Approval tracker ---------- */
+  (function approvals(){
+    var body = $('approvals_body'); if(!body) return;
+    var KEY = 'cht-approvals-v1';
+    var STATUSES = ['Draft','Submitted','Approved','Needs changes','Rejected'];
+    var items = [];
+    try{ var raw = lsGet(KEY); if(raw) items = JSON.parse(raw) || []; }catch(e){ items = []; }
+    function badgeClass(s){ return s==='Approved'?'approved':s==='Rejected'?'rejected':s==='Needs changes'?'revise':s==='Draft'?'draft':'submitted'; }
+    function shortAppr(a){ return /pv/i.test(a)?'PV Marketing':/dps/i.test(a)?'DPS':a; }
+    function save(){ lsSet(KEY, JSON.stringify(items)); }
+    function render(){
+      if(!items.length){
+        body.innerHTML = '<tr><td colspan="8" class="muted" style="text-align:center;">Nothing logged yet \u2014 add your first submitted asset above.</td></tr>';
+      } else {
+        body.innerHTML = items.map(function(it){
+          var opts = STATUSES.map(function(s){ return '<option'+(s===it.status?' selected':'')+'>'+s+'</option>'; }).join('');
+          return '<tr>'+
+            '<td>'+esc(it.name)+'</td>'+
+            '<td>'+esc(it.type)+'</td>'+
+            '<td>'+esc(shortAppr(it.approver))+'</td>'+
+            '<td class="ctr">'+esc(it.submitted||'')+'</td>'+
+            '<td class="ctr"><span class="badge '+badgeClass(it.status)+'">'+esc(it.status)+'</span>'+
+              '<br><select class="rowstatus" data-id="'+it.id+'" style="margin-top:4px;">'+opts+'</select></td>'+
+            '<td class="ctr">'+esc(it.decided||'')+'</td>'+
+            '<td>'+esc(it.notes||'')+'</td>'+
+            '<td class="ctr"><button class="del-btn" data-id="'+it.id+'">Delete</button></td>'+
+          '</tr>';
+        }).join('');
+      }
+      var counts = {}; items.forEach(function(it){ counts[it.status]=(counts[it.status]||0)+1; });
+      var parts = STATUSES.filter(function(s){ return counts[s]; }).map(function(s){ return counts[s]+' '+s.toLowerCase(); });
+      var sum = $('ap_summary'); if(sum) sum.innerHTML = items.length ? ('<b>'+items.length+'</b> tracked \u2014 '+parts.join(' \u00b7 ')) : '';
+    }
+    $('ap_add').addEventListener('click', function(){
+      var name = ($('ap_name').value||'').trim();
+      if(!name){ $('ap_name').focus(); return; }
+      var status = $('ap_status').value;
+      items.unshift({ id:'a'+Date.now(), name:name, type:$('ap_type').value, approver:$('ap_approver').value,
+        submitted:$('ap_submitted').value||today(), status:status,
+        decided:(/Approved|Rejected/.test(status)?today():''), notes:($('ap_notes').value||'').trim() });
+      save(); render();
+      $('ap_name').value=''; $('ap_notes').value='';
+    });
+    body.addEventListener('change', function(e){
+      var sel = e.target.closest ? e.target.closest('select.rowstatus') : null; if(!sel) return;
+      var it = items.filter(function(x){ return x.id===sel.dataset.id; })[0]; if(!it) return;
+      it.status = sel.value;
+      if(/Approved|Rejected/.test(it.status) && !it.decided) it.decided = today();
+      if(!/Approved|Rejected/.test(it.status)) it.decided = '';
+      save(); render();
+    });
+    body.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.del-btn') : null; if(!b) return;
+      items = items.filter(function(x){ return x.id!==b.dataset.id; });
+      save(); render();
+    });
+    if($('ap_submitted') && !$('ap_submitted').value) $('ap_submitted').value = today();
+    render();
+  })();
+
+  /* ---------- Break-even calculator ---------- */
+  (function breakeven(){
+    if(!$('be_goal')) return;
+    var KEY = 'cht-breakeven-v1';
+    var ids = ['be_goal','be_fixed','be_net','be_close','be_cpl','be_days'];
+    try{ var raw = lsGet(KEY); if(raw){ var s = JSON.parse(raw); ids.forEach(function(id){ if(s[id]!=null && $(id)) $(id).value = s[id]; }); } }catch(e){}
+    function num(id){ var v = parseFloat($(id).value); return isFinite(v)?v:0; }
+    function box(label,val,sub){ return '<div class="box"><div class="label">'+label+'</div><div class="value">'+val+'</div>'+(sub?'<div class="label" style="margin-top:4px;">'+sub+'</div>':'')+'</div>'; }
+    function calc(){
+      var goal=num('be_goal'), fixed=num('be_fixed'), net=num('be_net');
+      var close=num('be_close')/100, cpl=num('be_cpl'), days=Math.max(1,num('be_days'));
+      var warn=$('be_warn'), results=$('be_results');
+      if(close<=0){ results.innerHTML=''; warn.innerHTML='<div class="warnbox">Enter a close rate above 0% \u2014 otherwise no number of leads produces a sale.</div>'; return; }
+      var leadCostPerSale = cpl/close;
+      var contrib = net - leadCostPerSale;
+      if(contrib<=0){ results.innerHTML=''; warn.innerHTML='<div class="warnbox">At a '+(close*100).toFixed(0)+'% close rate, each sale costs '+money(leadCostPerSale)+' in leads but nets only '+money(net)+' \u2014 you\u2019d lose money on every deal. Lower cost per lead, raise your close rate, or raise net commission per sale.</div>'; return; }
+      warn.innerHTML='';
+      var salesGoal = Math.ceil((goal+fixed)/contrib);
+      var breakEven = Math.ceil(fixed/contrib);
+      var leads = Math.ceil(salesGoal/close);
+      var adSpend = leads*cpl;
+      var perWeek = salesGoal/4.33, perDay = salesGoal/days;
+      results.innerHTML =
+        box('Installs / sales needed', salesGoal+'/mo', '\u2248 '+perWeek.toFixed(1)+'/wk \u00b7 '+perDay.toFixed(1)+'/day') +
+        box('Leads / doors needed', leads.toLocaleString('en-US')+'/mo', 'at '+(close*100).toFixed(0)+'% close') +
+        box('Ad spend needed', money(adSpend)+'/mo', cpl>0?money(cpl)+' per lead':'no paid leads') +
+        box('Break-even', breakEven+' sales', 'covers '+money(fixed)+' overhead') +
+        box('Net per sale', money(contrib), 'after lead cost') +
+        box('Take-home goal', money(goal), 'your target');
+    }
+    ids.forEach(function(id){ $(id).addEventListener('input', function(){ calc(); var o={}; ids.forEach(function(k){ o[k]=$(k).value; }); lsSet(KEY, JSON.stringify(o)); }); });
+    calc();
+  })();
+
+  /* ---------- NAP citations ---------- */
+  (function nap(){
+    var body = $('nap_body'); if(!body) return;
+    var KEY = 'cht-nap-v1';
+    var FIELDS = ['name','phone','addr','city','web','hours'];
+    var DIRS = [
+      {id:'gbp',  n:'Google Business Profile',  p:'Critical', w:'The single biggest local ranking + map-pack factor.'},
+      {id:'bing', n:'Bing Places',              p:'High',     w:'Powers Bing/DuckDuckGo maps; quick import from Google.'},
+      {id:'apple',n:'Apple Business Connect',   p:'High',     w:'Apple Maps + Siri results on every iPhone.'},
+      {id:'fb',   n:'Facebook Page',            p:'High',     w:'Trust signal and a top place people check hours/phone.'},
+      {id:'ig',   n:'Instagram (bio)',          p:'Medium',   w:'Keep name + link consistent with everything else.'},
+      {id:'nd',   n:'Nextdoor Business Page',   p:'High',     w:'Hyperlocal recommendations \u2014 huge for door-to-door areas.'},
+      {id:'yelp', n:'Yelp',                     p:'High',     w:'Feeds Apple Maps + Siri and ranks in "near me" searches.'},
+      {id:'axle', n:'Data Axle',                p:'High',     w:'A core data aggregator that feeds dozens of other sites.'},
+      {id:'fsq',  n:'Foursquare',               p:'Medium',   w:'Aggregator behind many apps, Apple, and Bing listings.'},
+      {id:'bbb',  n:'Better Business Bureau',   p:'Medium',   w:'Authority citation buyers check before a big purchase.'},
+      {id:'yp',   n:'YellowPages (YP.com)',     p:'Medium',   w:'Long-standing citation source with steady domain trust.'},
+      {id:'angi', n:'Angi',                     p:'Medium',   w:'Home-services intent traffic; consistent NAP required.'},
+      {id:'tt',   n:'Thumbtack',                p:'Medium',   w:'Service-request leads; matches your Marketplace tab.'},
+      {id:'cham', n:'Local Chamber of Commerce',p:'Medium',   w:'Local .org backlink + citation; community credibility.'},
+      {id:'li',   n:'LinkedIn Company Page',    p:'Low',      w:'B2B and referral credibility; keep NAP identical.'}
+    ];
+    var state = { checks:{} };
+    try{ var raw = lsGet(KEY); if(raw){ var s = JSON.parse(raw); if(s.checks) state.checks=s.checks;
+      if(s.nap){ FIELDS.forEach(function(f){ var el=$('nap_'+f); if(el && s.nap[f]!=null) el.value=s.nap[f]; }); } } }catch(e){}
+    function save(){
+      var nap={}; FIELDS.forEach(function(f){ var el=$('nap_'+f); nap[f]=el?el.value:''; });
+      lsSet(KEY, JSON.stringify({ checks:state.checks, nap:nap }));
+    }
+    function prog(){
+      var claimed=0, verified=0;
+      DIRS.forEach(function(d){ var c=state.checks[d.id]||{}; if(c.claimed) claimed++; if(c.matches) verified++; });
+      if($('nap_claimed')) $('nap_claimed').textContent = claimed+'/'+DIRS.length;
+      if($('nap_verified')) $('nap_verified').textContent = verified+'/'+DIRS.length;
+      if($('nap_prog')) $('nap_prog').style.width = Math.round(verified/DIRS.length*100)+'%';
+    }
+    function pBadge(p){ var cls=p==='Critical'?'rejected':p==='High'?'submitted':p==='Medium'?'revise':'draft'; return '<span class="badge '+cls+'">'+p+'</span>'; }
+    function render(){
+      body.innerHTML = DIRS.map(function(d){
+        var c = state.checks[d.id]||{};
+        return '<tr>'+
+          '<td><b>'+esc(d.n)+'</b></td>'+
+          '<td class="ctr">'+pBadge(d.p)+'</td>'+
+          '<td class="ctr"><input type="checkbox" data-id="'+d.id+'" data-k="claimed"'+(c.claimed?' checked':'')+'></td>'+
+          '<td class="ctr"><input type="checkbox" data-id="'+d.id+'" data-k="matches"'+(c.matches?' checked':'')+'></td>'+
+          '<td>'+esc(d.w)+'</td>'+
+        '</tr>';
+      }).join('');
+      prog();
+    }
+    body.addEventListener('change', function(e){
+      var cb = e.target; if(!cb || cb.type!=='checkbox') return;
+      var id = cb.dataset.id, k = cb.dataset.k; if(!id) return;
+      state.checks[id] = state.checks[id]||{}; state.checks[id][k] = cb.checked;
+      save(); prog();
+    });
+    FIELDS.forEach(function(f){ var el=$('nap_'+f); if(el) el.addEventListener('input', save); });
+    var copyBtn = $('nap_copy');
+    if(copyBtn) copyBtn.addEventListener('click', function(){
+      var v = function(f){ var el=$('nap_'+f); return el?el.value.trim():''; };
+      var block = [v('name'), v('addr'), v('city'), v('phone'), v('web'), v('hours')].filter(Boolean).join('\n');
+      if(navigator.clipboard) navigator.clipboard.writeText(block).then(function(){
+        var old=copyBtn.textContent; copyBtn.textContent='Copied!'; setTimeout(function(){ copyBtn.textContent=old; },1500);
+      }).catch(function(){});
+    });
+    render();
+  })();
+
 })();
 </script>
 
