@@ -711,6 +711,18 @@ table.cp-table tbody tr:nth-child(odd){ background:#faf8f2; }
 .stepper button.maxed{ opacity:.35; cursor:not-allowed; }
 .stepper input{ width:58px; text-align:center; padding:7px 4px; font-size:15px; border:1px solid #bbb; border-radius:7px; }
 
+
+/* ===== F2F talking points builder ===== */
+.tp-checks{ display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-top:4px; }
+@media (max-width:600px){ .tp-checks{ grid-template-columns:1fr; } }
+.tp-checks label{ font-family:Arial, sans-serif; font-size:13.5px; text-transform:none; letter-spacing:0; color:#222; display:flex; align-items:flex-start; gap:8px; font-weight:normal; }
+.tp-checks input{ margin-top:3px; flex:0 0 auto; }
+.tp-out-box{ margin-top:14px; border:1px solid #e5ded0; border-radius:8px; padding:14px 16px; background:var(--paper); }
+.tp-out-box h4{ margin:14px 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--navy); }
+.tp-out-box h4:first-child{ margin-top:0; }
+.tp-out-box ul{ margin:0 0 4px; padding-left:18px; }
+.tp-out-box li{ font-family:Arial, sans-serif; font-size:14px; margin-bottom:6px; line-height:1.45; color:#222; }
+
 </style>
 </head>
 <body>
@@ -749,6 +761,7 @@ table.cp-table tbody tr:nth-child(odd){ background:#faf8f2; }
   <button class="tabbtn" data-tab="comp">Rep Comp / Leaderboard</button>
   <button class="tabbtn" data-tab="onboard">Onboarding</button>
   <button class="tabbtn" data-tab="preflight">Pre-Flight Check</button>
+  <button class="tabbtn" data-tab="offers">Offer Sheets</button>
 </nav>
 
 <main>
@@ -2910,6 +2923,166 @@ table.cp-table tbody tr:nth-child(odd){ background:#faf8f2; }
 </div>
 
 
+<!-- ===================== OFFER SHEETS (PROMO PRICING) ===================== -->
+<div class="panel" id="offers">
+  <div class="notice blue">
+    <b>Internal F2F reference.</b> These are current customer-facing promo prices for door-to-door and phone conversations — <b>not</b> for generic social/paid ads. Carrier names, logos, and pricing can't go in non-branded ads without written PV Marketing approval; run any copy through the <b>Pre-Flight Check</b> tab first. Prices are region dependent and change often — confirm in Chuzo/OMNI at point of sale.
+  </div>
+
+  <div class="card">
+    <h2>F2F Talking Points Builder</h2>
+    <div class="budget-note" style="margin-bottom:10px;">Pick the offer you're pitching — approved talking points and an estimated monthly cost auto-populate from the sheets below. Cleared for <b>face-to-face and phone</b> use (you may state this pricing in person); never for social or paid ads.</div>
+    <div class="row">
+      <div>
+        <label>Carrier</label>
+        <select id="tp_carrier">
+          <option value="frontier">Frontier</option>
+          <option value="earthlink">EarthLink</option>
+        </select>
+      </div>
+      <div>
+        <label>Plan</label>
+        <select id="tp_plan"></select>
+      </div>
+    </div>
+    <label style="margin-top:12px; display:block;">Add-ons (VAS)</label>
+    <div id="tp_vas" class="tp-checks"></div>
+    <div id="tp_perks_wrap">
+      <label style="margin-top:12px; display:block;">Discounts &amp; perks</label>
+      <div id="tp_perks" class="tp-checks"></div>
+    </div>
+    <button class="gen" id="tp_gen" type="button" style="margin-top:14px;">Generate talking points</button>
+    <div id="tp_out"></div>
+  </div>
+
+  <!-- ===== FRONTIER ===== -->
+  <div class="card">
+    <h2>Frontier — Fiber Internet <span style="font-weight:normal; font-size:12px; color:#777;">Revised 7/17/26</span></h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Fiber speed</th><th>Price / mo.</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>7 Gig</td><td>$109.99</td><td>Region dependent</td></tr>
+          <tr><td>5 Gig</td><td>$89.99</td><td>Region dependent</td></tr>
+          <tr><td>2 Gig</td><td>$64.99</td><td>Region dependent</td></tr>
+          <tr class="cp-rank1"><td>1 Gig</td><td>$49.99</td><td>Lead offer</td></tr>
+          <tr><td>500 Mbps</td><td>$29.99</td><td>Region dependent</td></tr>
+          <tr><td>200 Mbps</td><td>$29.99</td><td>Region dependent</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="budget-note" style="margin-top:8px;">All prices include the $10 AutoPay discount. Speeds/pricing depend on address.</div>
+  </div>
+
+  <div class="card">
+    <h2>Frontier — Value-Added Services</h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Service</th><th>Price</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr class="cp-rank1"><td>Unbreakable Wi-Fi</td><td>$25 / mo.</td><td>Lead offer — 1st month FREE; always-on wireless backup</td></tr>
+          <tr><td>Whole-Home Wi-Fi</td><td>$10 / mo.</td><td>Per extender; mesh wall-to-wall coverage</td></tr>
+          <tr><td>Wi-Fi Security</td><td>$6 / mo.</td><td>Basic network protection</td></tr>
+          <tr><td>Wi-Fi Security Plus</td><td>$10 / mo.</td><td>Advanced protection + parental controls</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Frontier — Video Products</h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Product</th><th>Price</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Netflix &amp; Pro Wi-Fi Bundle</td><td>$32 / mo.</td><td>Netflix Premium + Whole-Home Wi-Fi + Wi-Fi Security; one bill</td></tr>
+          <tr><td>YouTube TV (Base)</td><td>$82.99 / mo.</td><td>$10 off/mo. for 12 mo. &rarr; $120 first-year savings; 100+ channels, unlimited DVR, 6 accts, no contract</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="budget-note" style="margin-top:8px;">YouTube TV requires customer action to activate (unique email/SMS link, expires 60 days; Google account required).</div>
+  </div>
+
+  <div class="card">
+    <h2>Frontier — Discounts &amp; Perks</h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Offer</th><th>Value</th><th>Key requirement</th></tr></thead>
+        <tbody>
+          <tr><td>Mobile + Home Discount</td><td>$15 / mo.</td><td>Frontier Fiber $20/mo.+ AND qualifying Verizon postpaid mobile</td></tr>
+          <tr><td>Verizon Perks</td><td>Up to $10 / mo.</td><td>Pair Fiber 2G/5G/7G + Verizon postpaid + Mobile + Home enrolled</td></tr>
+          <tr><td>Fox One — 3 Months "On Us"</td><td>3 mo. FOX One</td><td><b>Expires 7/19/26.</b> New Fiber + Verizon myPlan, enroll in Mobile + Home &amp; link accounts</td></tr>
+          <tr><td>Unbreakable Wi-Fi</td><td>1 mo. FREE</td><td>Ongoing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="budget-note" style="margin-top:8px;">
+      <b>Expired (do not pitch):</b> 2 Months "On Us" (6/30), Visa Reward Cards (6/30), Samsung Promotion (7/15).
+    </div>
+  </div>
+
+  <!-- ===== EARTHLINK ===== -->
+  <div class="card">
+    <h2>EarthLink — Fiber Internet <span style="font-weight:normal; font-size:12px; color:#777;">Revised 6/22/26</span></h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Fiber speed</th><th>Price / mo.</th><th>Router / mo.</th><th>Install</th></tr></thead>
+        <tbody>
+          <tr><td>5 Gig</td><td>$149.95</td><td>$14.95</td><td>$24.95</td></tr>
+          <tr><td>2 Gig</td><td>$109.95</td><td>$14.95</td><td>$24.95</td></tr>
+          <tr class="cp-rank1"><td>1 Gig</td><td>$74.95</td><td>$14.95</td><td>$24.95</td></tr>
+          <tr><td>500 Mbps</td><td>$54.95</td><td>$14.95</td><td>$24.95</td></tr>
+          <tr><td>300 Mbps</td><td>$49.95</td><td>$14.95</td><td>$24.95</td></tr>
+          <tr><td>100 Mbps</td><td>$39.95</td><td>$14.95</td><td>$24.95</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="budget-note" style="margin-top:8px;">1 Gig is the lead offer. Region dependent. <b>Always inform customers of the $79.95 processing &amp; handling fee, due at point of sale.</b></div>
+  </div>
+
+  <div class="card">
+    <h2>EarthLink — 1G + 500M Fiber Promo</h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Plan</th><th>Months 1–3</th><th>Months 4+</th></tr></thead>
+        <tbody>
+          <tr><td>1 Gig</td><td>$44.95 / mo.</td><td>$74.95 / mo.</td></tr>
+          <tr><td>500 Mbps</td><td>$34.95 / mo.</td><td>$54.95 / mo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="budget-note" style="margin-top:8px;">Starting 5/1/26. New customers only.</div>
+  </div>
+
+  <div class="card">
+    <h2>EarthLink — 5G Home Internet <span style="font-weight:normal; font-size:12px; color:#c9973b;">PerfectVision exclusive</span></h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Plan</th><th>Price</th><th>Speed</th><th>Data</th><th>Contract</th></tr></thead>
+        <tbody>
+          <tr><td>5G Home Internet (Unlimited)</td><td>$59.95 / mo. + $14.95 modem</td><td>Up to 100 Mbps</td><td>True unlimited</td><td>None</td></tr>
+          <tr><td>5G Home Internet (Max)</td><td>$59.95 / mo. + $14.95 modem</td><td>Up to 425 Mbps</td><td>1.2 TB cap</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>EarthLink — Value-Added Services</h2>
+    <div style="overflow-x:auto;">
+      <table class="cp-table">
+        <thead><tr><th>Service</th><th>Price</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>EarthLink Protect+</td><td>$9.95 / mo.</td><td>Home network security, Norton Secure VPN, parental controls, password manager</td></tr>
+          <tr><td>LifeLock</td><td>$7.95 / mo.</td><td>Personal data alerts, credit monitoring, identity restoration</td></tr>
+          <tr><td>EasyTech</td><td>$9.95 / mo.</td><td>24/7 unlimited tech support, troubleshooting, device setup</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -4818,6 +4991,156 @@ function copyOut(outId, btnId){
   var runBtn=$('#pf_run'); if(runBtn) runBtn.addEventListener('click', run);
   var taEl=$('#pf_text'); if(taEl) taEl.addEventListener('input', function(){ if($('#pf_verdict').innerHTML) run(); });
   var chEl=$('#pf_channel'); if(chEl) chEl.addEventListener('change', function(){ if($('#pf_verdict').innerHTML) run(); });
+})();
+</script>
+
+<!-- ===== F2F talking points builder ===== -->
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var money = function(n){ return '$' + (Math.round(n*100)/100).toFixed(2); };
+  var esc = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+
+  var DATA = {
+    frontier: {
+      label:'Frontier',
+      open:'Frontier — now a Verizon company — runs on a 100% fiber network right at your address.',
+      plans:[
+        {id:'f7g', name:'Fiber 7 Gig', price:109.99},
+        {id:'f5g', name:'Fiber 5 Gig', price:89.99},
+        {id:'f2g', name:'Fiber 2 Gig', price:64.99},
+        {id:'f1g', name:'Fiber 1 Gig', price:49.99},
+        {id:'f500', name:'Fiber 500 Mbps', price:29.99},
+        {id:'f200', name:'Fiber 200 Mbps', price:29.99}
+      ],
+      router:0, install:0, poh:0, autopay:true,
+      vas:[
+        {id:'unbreak',  name:'Unbreakable Wi-Fi', price:25, tp:'Always-on connectivity with wireless backup — you stay online even if the line drops, and the first month is free.'},
+        {id:'whw',      name:'Whole-Home Wi-Fi', price:10, tp:'Mesh Wi-Fi for true wall-to-wall coverage — no dead zones anywhere in the house (per extender).'},
+        {id:'wsec',     name:'Wi-Fi Security', price:6, tp:'Essential protection for every device on your network.'},
+        {id:'wsecplus', name:'Wi-Fi Security Plus', price:10, tp:'Advanced protection plus parental controls to keep the whole family safe online.'},
+        {id:'netflix',  name:'Netflix & Pro Wi-Fi Bundle', price:32, tp:'Netflix Premium bundled with Whole-Home Wi-Fi and security, all on one Frontier bill.'},
+        {id:'yttv',     name:'YouTube TV (Base)', price:82.99, tp:'100+ live channels, unlimited DVR, six accounts, and no contract — plus $10/mo off your first year.'}
+      ],
+      perks:[
+        {id:'moho',   name:'Mobile + Home Discount', credit:15, tp:'$15/mo off when you pair this with your qualifying Verizon postpaid line.'},
+        {id:'vzperks',name:'Verizon Perks', credit:0, tp:'Up to $10/mo in Perk credits toward Netflix, Disney+, YouTube Premium and more, right on your Verizon bill.'},
+        {id:'foxone', name:'Fox One — 3 Months "On Us"', credit:0, tp:'3 months of FOX One on us when you link your Verizon mobile — live sports, news, and the FIFA World Cup 2026. (Offer expires 7/19/26.)'}
+      ]
+    },
+    earthlink: {
+      label:'EarthLink',
+      open:'EarthLink fiber is available at your address, with no contract required.',
+      plans:[
+        {id:'e5g',  name:'Fiber 5 Gig', price:149.95},
+        {id:'e2g',  name:'Fiber 2 Gig', price:109.95},
+        {id:'e1g',  name:'Fiber 1 Gig', price:74.95},
+        {id:'e500', name:'Fiber 500 Mbps', price:54.95},
+        {id:'e300', name:'Fiber 300 Mbps', price:49.95},
+        {id:'e100', name:'Fiber 100 Mbps', price:39.95},
+        {id:'e5gu', name:'5G Home Internet (Unlimited)', price:59.95, modem:14.95, note:'true unlimited data, speeds up to 100 Mbps'},
+        {id:'e5gm', name:'5G Home Internet (Max)', price:59.95, modem:14.95, note:'speeds up to 425 Mbps, 1.2 TB data cap'}
+      ],
+      router:14.95, install:24.95, poh:79.95, autopay:false,
+      vas:[
+        {id:'protect', name:'EarthLink Protect+', price:9.95, tp:'Home network security, Norton Secure VPN, parental controls, and a password manager.'},
+        {id:'lifelock',name:'LifeLock', price:7.95, tp:'Personal data alerts, credit monitoring, and identity restoration support.'},
+        {id:'easytech',name:'EasyTech', price:9.95, tp:'24/7 unlimited tech support, troubleshooting, and device setup.'}
+      ],
+      perks:[]
+    }
+  };
+
+  function carrier(){ return DATA[$('#tp_carrier').value]; }
+  function plan(){ var c=carrier(); return c.plans.filter(function(p){ return p.id===$('#tp_plan').value; })[0] || c.plans[0]; }
+
+  function buildControls(){
+    var c = carrier();
+    $('#tp_plan').innerHTML = c.plans.map(function(p){ return '<option value="'+p.id+'">'+p.name+' — '+money(p.price)+(p.modem?' + modem':'')+'/mo</option>'; }).join('');
+    $('#tp_vas').innerHTML = c.vas.map(function(v){ return '<label><input type="checkbox" class="tp-v" value="'+v.id+'"> '+v.name+' <span style="color:#888;">('+money(v.price)+'/mo)</span></label>'; }).join('');
+    if(c.perks.length){
+      $('#tp_perks_wrap').style.display='';
+      $('#tp_perks').innerHTML = c.perks.map(function(p){ return '<label><input type="checkbox" class="tp-p" value="'+p.id+'"> '+p.name+'</label>'; }).join('');
+    } else {
+      $('#tp_perks_wrap').style.display='none';
+      $('#tp_perks').innerHTML='';
+    }
+    $('#tp_out').innerHTML='';
+  }
+
+  function selectedVas(){ var c=carrier(); var ids=[].slice.call(document.querySelectorAll('.tp-v:checked')).map(function(x){return x.value;}); return c.vas.filter(function(v){ return ids.indexOf(v.id)>-1; }); }
+  function selectedPerks(){ var c=carrier(); var ids=[].slice.call(document.querySelectorAll('.tp-p:checked')).map(function(x){return x.value;}); return c.perks.filter(function(p){ return ids.indexOf(p.id)>-1; }); }
+
+  function generate(){
+    var c = carrier(), p = plan(), vas = selectedVas(), perks = selectedPerks();
+    var isFiber = !p.modem;
+    var equip = p.modem ? p.modem : (isFiber ? c.router : 0);
+
+    // ----- talking points -----
+    var tp = [];
+    tp.push(c.open);
+    if(c.label==='Frontier'){
+      tp.push(p.name + ' is ' + money(p.price) + '/mo — and that already includes the $10 AutoPay discount.');
+    } else if(p.modem){
+      tp.push(p.name + ' is ' + money(p.price) + '/mo plus a ' + money(p.modem) + ' modem — ' + p.note + '.');
+    } else {
+      tp.push(p.name + ' is ' + money(p.price) + '/mo plus a ' + money(c.router) + '/mo router.');
+    }
+    vas.forEach(function(v){ tp.push(v.tp); });
+    perks.forEach(function(pk){ tp.push(pk.tp); });
+    if(c.label==='EarthLink' && isFiber){
+      tp.push('Quick heads-up: there\u2019s a one-time ' + money(c.poh) + ' processing fee due at signup, plus a ' + money(c.install) + ' install.');
+    }
+    tp.push('Want me to lock this in today? What day works best for installation?');
+
+    // ----- cost estimate -----
+    var vasSum = vas.reduce(function(s,v){ return s+v.price; }, 0);
+    var monthly = p.price + equip + vasSum;
+    var lines = [];
+    lines.push([p.name, money(p.price)]);
+    if(equip>0) lines.push([p.modem ? 'Modem rental' : 'Router', money(equip)]);
+    vas.forEach(function(v){ lines.push([v.name, money(v.price)]); });
+
+    var moho = perks.filter(function(x){ return x.id==='moho'; })[0];
+    var vz = perks.filter(function(x){ return x.id==='vzperks'; })[0];
+
+    var costHtml = '<table class="cp-table" style="margin-top:6px;"><tbody>';
+    lines.forEach(function(l){ costHtml += '<tr><td>'+esc(l[0])+'</td><td style="text-align:right;">'+l[1]+'</td></tr>'; });
+    costHtml += '<tr style="font-weight:bold;"><td>Monthly subtotal</td><td style="text-align:right;">'+money(monthly)+'/mo</td></tr>';
+    if(moho){
+      costHtml += '<tr><td>Mobile + Home discount</td><td style="text-align:right;">&minus;'+money(15)+'</td></tr>';
+      costHtml += '<tr style="font-weight:bold;"><td>With Mobile + Home</td><td style="text-align:right;">'+money(monthly-15)+'/mo</td></tr>';
+    }
+    costHtml += '</tbody></table>';
+
+    var notes = [];
+    if(vz) notes.push('Verizon Perks: up to ' + money(10) + '/mo credit — applied on the Verizon mobile bill, not this one.');
+    if(c.label==='EarthLink' && isFiber) notes.push('At signup (one-time): ' + money(c.install) + ' install + ' + money(c.poh) + ' processing &amp; handling = ' + money(c.install + c.poh) + '.');
+    if(c.label==='Frontier') notes.push('Pricing includes the $10 AutoPay discount and is region dependent.');
+    else notes.push('Pricing is region dependent.');
+
+    // ----- render -----
+    var out = '<div class="tp-out-box">';
+    out += '<h4>Talking points — ' + esc(c.label) + ', ' + esc(p.name) + '</h4><ul>';
+    tp.forEach(function(t){ out += '<li>'+esc(t)+'</li>'; });
+    out += '</ul>';
+    out += '<h4>Estimated monthly cost</h4>' + costHtml;
+    out += '<div class="budget-note" style="margin-top:8px;">' + notes.map(esc).join('<br>') + '</div>';
+    out += '<div class="notice blue" style="margin-top:10px;">Cleared for <b>face-to-face / phone</b> use — you may state this pricing in person. Do <b>not</b> use carrier names or pricing in social or paid ads.</div>';
+    // hidden plain-text for copy
+    var plain = c.label + ' — ' + p.name + '\n\nTALKING POINTS:\n' + tp.map(function(t){ return '\u2022 ' + t; }).join('\n')
+              + '\n\nESTIMATED MONTHLY: ' + money(monthly) + '/mo' + (moho ? ' (' + money(monthly-15) + '/mo with Mobile + Home)' : '')
+              + '\n' + notes.join('\n').replace(/&amp;/g,'&')
+              + '\n\n[F2F / phone use only — not for ads]';
+    out += '<div id="tp_copy_src" style="display:none;">' + esc(plain) + '</div>';
+    out += '<button class="copybtn" id="tp_copy_btn" style="margin-top:12px;" onclick="copyOut(\'tp_copy_src\',\'tp_copy_btn\')">Copy talking points</button>';
+    out += '</div>';
+    $('#tp_out').innerHTML = out;
+  }
+
+  var cSel=$('#tp_carrier'); if(cSel) cSel.addEventListener('change', buildControls);
+  var gBtn=$('#tp_gen'); if(gBtn) gBtn.addEventListener('click', generate);
+  if($('#tp_carrier')) buildControls();
 })();
 </script>
 
